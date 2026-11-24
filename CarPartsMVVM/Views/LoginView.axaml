@@ -41,7 +41,8 @@
         <TextBlock Text="Fejl"
                    FontSize="16"
                    TextWrapping="Wrap"
-                   HorizontalAlignment="Center"/>
+                   HorizontalAlignment="Center"
+                   x:Name="StatusText"/>
         
         <!-- Connect-knap -->
         <Button Content="Log in"

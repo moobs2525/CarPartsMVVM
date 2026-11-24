@@ -26,7 +26,7 @@ public partial class Login : Window
         }
         catch
         {
-            // ignored
+            StatusText.Text = "Fejl i brugernavn eller kode";
         }
     }
 }
