@@ -6,3 +6,53 @@
              x:Class="CarPartsMVVM.Views.Login">
     Welcome to Avalonia!
 </UserControl>
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:NNTPNewsReaderMVVM.ViewModels"
+             x:Class="NNTPNewsReaderMVVM.Views.NewsGroupsView"
+             x:DataType="vm:NewsGroupsViewModel">
+
+    <Grid Margin="25"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="15">
+
+        <!-- Overskrift -->
+        <TextBlock Grid.Row="0"
+                   Text="Nyhedsgrupper"
+                   FontSize="24"
+                   FontWeight="Bold"/>
+
+        <!-- Knap til at hente nyhedsgrupper -->
+        <Button Grid.Row="1"
+                Content="Load Groups"
+                Command="{Binding LoadGroupsCommand}"
+                Width="150"
+                HorizontalAlignment="Left"/>
+
+        <!-- Søgefelt -->
+        <StackPanel Grid.Row="2"
+                    Spacing="5">
+
+            <TextBlock Text="Søg efter nyhedsgruppe:"/>
+
+            <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="Skriv f.eks. test, free eller 3dfx"/>
+
+        </StackPanel>
+
+        <!-- Statusbesked -->
+        <TextBlock Grid.Row="3"
+                   Text="{Binding Status}"
+                   FontSize="16"
+                   TextWrapping="Wrap"/>
+
+        <!-- Liste med nyhedsgrupper -->
+        <ListBox Grid.Row="4"
+                 ItemsSource="{Binding NewsGroups}"
+                 SelectedItem="{Binding SelectedGroup, Mode=TwoWay}"
+                 HorizontalAlignment="Stretch"/>
+
+    </Grid>
+
+</UserControl>

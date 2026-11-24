@@ -20,35 +20,27 @@
         <!-- Faner -->
         <TabControl Grid.Row="1" Margin="10">
 
-            <!-- Fane 1: Forbindelse -->
-            <TabItem Header="Login">
+            
+            <!-- Fane 1 -->
+            <TabItem Header="Produkter">
 
-                <views:LoginView
-                    DataContext="{Binding Connection}"/>
-
-            </TabItem>
-
-            <!-- Fane 2: Nyhedsgrupper -->
-            <TabItem Header="News Groups">
-
-                <views:NewsGroupsView
-                    DataContext="{Binding NewsGroups}"/>
+          
 
             </TabItem>
 
-            <!-- Fane 3: Artikler -->
-            <TabItem Header="Articles">
+            <!-- Fane 2 -->
+            <TabItem Header="Medarbejdere">
 
-                <views:ArticlesView
-                    DataContext="{Binding Articles}"/>
+             
 
             </TabItem>
 
-            <!-- Fane 4: Skriv artikel -->
-            <TabItem Header="Post Article">
+            <!-- Fane 3 -->
+            <TabItem Header="Statistik">
 
-                <views:PostArticleView
+               <!-- <views:PostArticleView
                     DataContext="{Binding PostArticle}"/>
+                    -->
 
             </TabItem>
 
