@@ -47,7 +47,9 @@
         <Button Content="Log in"
                 HorizontalContentAlignment="Center"
                 Width="150"
-                HorizontalAlignment="Center"/>
+                HorizontalAlignment="Center"
+                x:Name="LoginButton"
+                Click="LoginButton_OnClick"/>
 
         
 
