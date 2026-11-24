@@ -16,7 +16,7 @@
             <TextBlock Text="CarParts" Foreground="White" FontSize="26" FontWeight="Bold"/>
         </Border>
 
-        <!-- Fanerr -->
+        <!-- Faner -->
         <TabControl Grid.Row="1" Margin="10">
 
             
