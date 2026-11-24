@@ -1,10 +1,11 @@
 using Avalonia.Controls;
 
+
 namespace CarPartsMVVM.Views;
 
-public partial class MainWindow : Window
+public partial class MainPage : UserControl
 {
-    public MainWindow()
+    public MainPage()
     {
         InitializeComponent();
     }

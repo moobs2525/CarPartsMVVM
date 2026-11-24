@@ -2,9 +2,10 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
+
 namespace CarPartsMVVM.Views;
 
-public partial class Login : UserControl
+public partial class Login : Window
 {
     public Login()
     {
