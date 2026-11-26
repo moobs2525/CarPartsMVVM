@@ -7,6 +7,18 @@ namespace CarPartsMVVM.Models;
 
 public class ApiClient (string url)
 {
+    private readonly HttpClient _http = new()                                                                                                                                                           
+      {                                                                                                                                                                                                   
+          BaseAddress = new Uri(url)                                                                                                                                                  
+      };                                                                                                                                                                                                  
+                                                                                                                                                                                                          
+      public async Task<string> CreateTestPostAsync()                                                                                                                                                     
+      {                                                                                                                                                                                                   
+          var response = await _http.PostAsync("/test", null);                                                                                                                                            
+          response.EnsureSuccessStatusCode();                                                                                                                                                             
+          return await response.Content.ReadAsStringAsync();
+      }
+    /*
     private readonly HttpClient _http = new () { BaseAddress = new Uri(url)};
 
     public async Task<string> LogInAsync(string username, string password)
@@ -34,5 +46,5 @@ public class ApiClient (string url)
     {
         if (!response.IsSuccessStatusCode) throw new Exception($"Fejl {(int)response.StatusCode} {response.ReasonPhrase}");
     }
-
+*/
 }

@@ -12,6 +12,20 @@ namespace CarPartsMVVM.ViewModels;
 
 public partial class MainPageModel : ObservableObject
 {
+    private readonly ApiClient _api = App.Api;                                                                                                                                                   
+                                                                                                                                                                                                          
+      [ObservableProperty]                                                                                                                                                                                
+      private string _status = "";                                                                                                                                                                        
+                                                                                                                                                                                                          
+      [RelayCommand]                                                                                                                                                                                      
+      private async Task SendTestAsync()                                                                                                                                                                  
+      {                                                                                                                                                                                                   
+          try   { Status = await _api.CreateTestPostAsync(); }                                                                                                                                            
+          catch (HttpRequestException ex) { Status = $"Fejl: {ex.Message}"; }                                                                                                                             
+      }
+    
+    
+    /*
     private readonly ApiClient _apiClient = new("https://localhost:5444");
 
     [ObservableProperty] private string _username = "Chef";
@@ -105,4 +119,5 @@ public partial class MainPageModel : ObservableObject
             Message = e.Message;
         }
     }
+    */
 }
