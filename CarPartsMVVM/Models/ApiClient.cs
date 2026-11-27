@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace CarPartsMVVM.Models;
 
-public class ApiClient (string url)
+public class ApiClient (string url) 
 {
     private readonly HttpClient _http = new()                                                                                                                                                           
       {                                                                                                                                                                                                   
