@@ -18,10 +18,11 @@ public partial class Login : Window
         Content = page;
     }
 
-    private void LoginButton_OnClick(object? sender, RoutedEventArgs e)
+    private async void LoginButton_OnClick(object? sender, RoutedEventArgs e) //
     {
         try
         {
+            await App.Api.SendUsernameAsync(Username.Text ?? "");
             ShowPage(new MainPage());
         }
         catch

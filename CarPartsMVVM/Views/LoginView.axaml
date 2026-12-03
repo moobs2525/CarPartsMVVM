@@ -11,7 +11,7 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center">
 
-        <!-- Overskrift/Logo -->
+        <!-- Overskrift/Logo --> 
         <TextBlock Text="CarParts"
                    FontSize="50"
                    FontWeight="Bold"
@@ -28,7 +28,7 @@
         <TextBlock Text="Brugernavn"/>
 
         <TextBox Text=""
-                 Watermark="Indtast brugernavn"
+                 PlaceholderText="Indtast brugernavn"
                  x:Name="Username"/>
 
         <!-- Adgangskode -->
@@ -36,7 +36,7 @@
 
         <TextBox Text=""
                  PasswordChar="*"
-                 Watermark="Indtast adgangskode"/>
+                 PlaceholderText="Indtast adgangskode"/>
 
         <!-- Status -->
         <TextBlock Text="Fejl"
