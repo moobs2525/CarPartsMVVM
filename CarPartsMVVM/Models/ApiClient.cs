@@ -19,10 +19,10 @@ public class ApiClient (string url)
           return await response.Content.ReadAsStringAsync();
       }
 
-      // Sender det indtastede brugernavn til API'et, som printer det i konsollen
-      public async Task<string> SendUsernameAsync(string username)
+      // Sender det indtastede brugernavn & kode til API'et, som printer det i konsollen
+      public async Task<string> SendUsernameAsync(string username, string password)
       {
-          var response = await _http.PostAsJsonAsync("/testAvalonia", new LoginRequest(username, ""));
+          var response = await _http.PostAsJsonAsync("/testAvalonia", new LoginRequest(username, password));
           response.EnsureSuccessStatusCode();
           return await response.Content.ReadAsStringAsync();
       }

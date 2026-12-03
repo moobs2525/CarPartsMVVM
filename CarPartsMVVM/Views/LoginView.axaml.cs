@@ -22,8 +22,9 @@ public partial class Login : Window
     {
         try
         {
-            await App.Api.SendUsernameAsync(Username.Text ?? "");
+            await App.Api.SendUsernameAsync(Username.Text, Password.Text );
             ShowPage(new MainPage());
+            
         }
         catch
         {

@@ -36,7 +36,8 @@
 
         <TextBox Text=""
                  PasswordChar="*"
-                 PlaceholderText="Indtast adgangskode"/>
+                 PlaceholderText="Indtast adgangskode"
+                 x:Name="Password"/>
 
         <!-- Status -->
         <TextBlock Text="Fejl"
