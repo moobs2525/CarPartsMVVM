@@ -38,12 +38,12 @@
             <!-- Tab 1 -->
             <TabItem Header="Produkter">
                 <Grid Margin="25"
-                      RowDefinitions="Auto,Auto"
+                      RowDefinitions="Auto,Auto, Auto"
                       RowSpacing="15">
 
                     <!-- Header -->
                     <TextBlock Grid.Row="0"
-                               Text="Produkter"
+                               Text=" "
                                FontSize="24"
                                FontWeight="Bold"/>
                     

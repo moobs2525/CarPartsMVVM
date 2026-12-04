@@ -26,5 +26,19 @@ public class ApiClient (string url)
           response.EnsureSuccessStatusCode();
           return await response.Content.ReadAsStringAsync();
       }
+      
+      //-------------------------------------------------------
+      // Henter alle opslag fra MongoDB gennem API'et.
+      public async Task<string> GetPostsAsync()
+      {
+          // Sender en HTTP GET-request til API'et.
+          var response = await _http.GetAsync("/getPosts");
+
+          // Kontrollerer, om API'et returnerer en successtatus.
+          response.EnsureSuccessStatusCode();
+
+          // Returnerer de modtagne opslag som JSON.
+          return await response.Content.ReadAsStringAsync();
+      }
 
 }
