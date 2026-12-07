@@ -1,0 +1,102 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CarPartsMVVM.Views.ProductsView">
+
+    <!--
+        Auto = Overskriften fylder den nødvendige plads.
+        *    = DataGrid bruger den resterende plads.
+        Auto = Knapperne fylder den nødvendige plads.
+    -->
+    <Grid Margin="25"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="15">
+
+        <!-- Overskrift -->
+        <TextBlock Grid.Row="0"
+                   Text="Produkter"
+                   FontSize="24"
+                   FontWeight="Bold"/>
+
+
+        <!-- Tabel til visning af produkter fra MongoDB -->
+        <DataGrid Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="All"
+                  HeadersVisibility="Column"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+
+            <!-- Definition af tabellens kolonner -->
+            <DataGrid.Columns>
+
+                <!-- Bilens stelnummer -->
+                <DataGridTextColumn Header="Stelnummer"
+                                    Width="120"/>
+
+                <!-- Produktets titel eller overskrift -->
+                <DataGridTextColumn Header="Titel"
+                                    Width="100"/>
+
+                <!-- Bilens mærke -->
+                <DataGridTextColumn Header="Brand"
+                                    Width="80"/>
+
+                <!-- Bilens model -->
+                <DataGridTextColumn Header="Model"
+                                    Width="80"/>
+
+                <!-- Bilens årgang -->
+                <DataGridTextColumn Header="Year"
+                                    Width="80"/>
+
+                <!-- Reservedelens stand -->
+                <DataGridTextColumn Header="Varens stand"
+                                    Width="120"/>
+
+                <!-- Produktets pris -->
+                <DataGridTextColumn Header="Pris"
+                                    Width="80"/>
+
+                <!-- Dato for oprettelse af opslag -->
+                <DataGridTextColumn Header="Dato"
+                                    Width="80"/>
+
+                <!-- Produktets unikke ID -->
+                <DataGridTextColumn Header="ProduktID"
+                                    Width="110"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+
+        <!-- Knapper til administration af produkter -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+
+            <!-- Tilføj et nyt produkt -->
+            <Button Content="Tilføj"
+                    Width="100"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Opdater et eksisterende produkt -->
+            <Button Content="Opdater"
+                    Width="100"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Slet et eksisterende produkt -->
+            <Button Content="Slet"
+                    Width="100"
+                    HorizontalContentAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

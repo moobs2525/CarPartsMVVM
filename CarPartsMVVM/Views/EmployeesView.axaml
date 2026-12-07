@@ -1,0 +1,100 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CarPartsMVVM.Views.EmployeesView">
+
+    <!--
+        Auto = Overskriften fylder den nødvendige plads.
+        *    = DataGrid bruger den resterende plads.
+        Auto = Knapperne fylder den nødvendige plads.
+    -->
+    <Grid Margin="25"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="15">
+
+        <!-- Overskrift -->
+        <TextBlock Grid.Row="0"
+                   Text="Medarbejdere"
+                   FontSize="24"
+                   FontWeight="Bold"/>
+
+
+        <!-- Tabel til visning af medarbejdere fra MongoDB -->
+        <DataGrid Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="All"
+                  HeadersVisibility="Column"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+
+            <!-- Definition af tabellens kolonner -->
+            <DataGrid.Columns>
+
+                <!-- Medarbejderens fulde navn -->
+                <DataGridTextColumn Header="Navn"
+                                    Width="100"/>
+
+                <!-- Medarbejderens brugernavn -->
+                <DataGridTextColumn Header="Username"
+                                    Width="110"/>
+
+                <!-- Medarbejderens password -->
+                <DataGridTemplateColumn Header="Password"
+                                        Width="110">
+
+                </DataGridTemplateColumn>
+
+                <!-- Medarbejderens unikke ID -->
+                <DataGridTextColumn Header="ID"
+                                    Width="90"/>
+
+                <!-- Medarbejderens adresse -->
+                <DataGridTextColumn Header="Adresse"
+                                    Width="120"/>
+
+                <!-- Medarbejderens by -->
+                <DataGridTextColumn Header="By"
+                                    Width="90"/>
+
+                <!-- Medarbejderens rolle i virksomheden -->
+                <DataGridTextColumn Header="Rolle"
+                                    Width="90"/>
+
+                <!-- Medarbejderens rettigheder i systemet -->
+                <DataGridTextColumn Header="Authorization"
+                                    Width="150"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+
+        <!-- Knapper til administration af medarbejdere -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+
+            <!-- Tilføj en ny medarbejder -->
+            <Button Content="Tilføj"
+                    Width="100"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Opdater en eksisterende medarbejder -->
+            <Button Content="Opdater"
+                    Width="100"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Slet en eksisterende medarbejder -->
+            <Button Content="Slet"
+                    Width="100"
+                    HorizontalContentAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

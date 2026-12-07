@@ -5,10 +5,13 @@
       <map>
         <entry key="CarPartsMVVM/App.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
         <entry key="CarPartsMVVM/MainWindow.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
+        <entry key="CarPartsMVVM/Views/EmployeesView.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
         <entry key="CarPartsMVVM/Views/Login.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
         <entry key="CarPartsMVVM/Views/LoginView.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
         <entry key="CarPartsMVVM/Views/MainPage.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
         <entry key="CarPartsMVVM/Views/MainWindow.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
+        <entry key="CarPartsMVVM/Views/ProductsView.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
+        <entry key="CarPartsMVVM/Views/StatisticsView.axaml" value="CarPartsMVVM/CarPartsMVVM.csproj" />
       </map>
     </option>
   </component>

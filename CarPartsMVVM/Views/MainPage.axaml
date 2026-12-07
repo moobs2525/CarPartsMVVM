@@ -1,123 +1,77 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:CarPartsMVVM.ViewModels"
-        xmlns:views="using:CarPartsMVVM.Views"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:charts="https://avaloniaui.net/controls/charts"
-        xmlns:carPartsMvvm="clr-namespace:CarPartsMVVM"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="CarPartsMVVM.Views.MainPage"
-        x:DataType="vm:MainPageModel"
-        >
-    <Grid RowDefinitions="Auto,Auto">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:CarPartsMVVM.Views"
+             x:Class="CarPartsMVVM.Views.MainPage">
 
-        <!-- Header -->
-        <Border Grid.Row="0" Grid.Column="0" Background="#1565C0" Padding="20">
+    <!--
+        Auto = Den øverste bjælke fylder den nødvendige plads.
+        *    = TabControl bruger resten af vinduets plads.
+    -->
+    <Grid RowDefinitions="Auto,*">
 
-            <StackPanel>
-                <Grid
-                    RowDefinitions="Auto,Auto">
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="CarParts Admin" Foreground="White" FontSize="26" FontWeight="Bold"/>
-                <Button Grid.Row="1" Grid.Column="1" Content="Log ud" HorizontalAlignment="Right" Foreground="White"></Button>
-                <TextBlock Grid.Row="0" Grid.Column="1" Text="Navn" HorizontalAlignment="Right"
-                           Foreground="White"></TextBlock>
-                </Grid>
-            </StackPanel>
+        <!-- Øverste blå CarParts-bjælke -->
+        <Border Grid.Row="0"
+                Background="#1565C0"
+                Padding="20">
+
+            <!--
+                *    = CarParts-overskriften bruger den resterende plads.
+                Auto = Logud-knappen bruger den nødvendige plads.
+            -->
+            <Grid ColumnDefinitions="*,Auto">
+
+                <!-- CarParts overskrift -->
+                <TextBlock Grid.Column="0"
+                           Text="CarParts"
+                           Foreground="White"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <!-- Logud-knap -->
+                <!-- Funktionaliteten tilføjes senere -->
+                <Button Grid.Column="1"
+                        Content="Log ud"
+                        VerticalAlignment="Center"/>
+
+            </Grid>
+
         </Border>
-        
-        
-        
-        
-        
-        
-        
-        <!-- Tabs -->
-        <TabControl Grid.Row="1" Margin="10">
-            
-            <!-- Tab 1 -->
+
+
+        <!-- TabControl indeholder vores tre faner -->
+        <TabControl Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+
+            <!-- Fane til administration af produkter -->
             <TabItem Header="Produkter">
-                <Grid Margin="25"
-                      RowDefinitions="Auto,Auto, Auto"
-                      RowSpacing="15">
 
-                    <!-- Header -->
-                    <TextBlock Grid.Row="0"
-                               Text=" "
-                               FontSize="24"
-                               FontWeight="Bold"/>
-                    
+                <!-- Indlæser ProductsView.axaml -->
+                <views:ProductsView/>
 
-                    <!-- List with products -->
-                    <ListBox Grid.Row="2"
-                             ItemsSource=""
-                             SelectedItem=""
-                             HorizontalAlignment="Stretch"/>
-                </Grid>
-                
             </TabItem>
 
-            <!-- Tab 2 -->
+
+            <!-- Fane til administration af medarbejdere -->
             <TabItem Header="Medarbejdere">
-                <Grid Margin="25"
-                      RowDefinitions="Auto,Auto, Auto"
-                      RowSpacing="15">
 
-                    <!-- Header -->
-                    <TextBlock Grid.Row="0"
-                               Text="Medarbejdere"
-                               FontSize="24"
-                               FontWeight="Bold"/>
-                    
-                    <!-- List with products -->
-                    <ListBox Grid.Row="1"
-                             ItemsSource=""
-                             SelectedItem=""
-                             HorizontalAlignment="Stretch"/>
-                    
-                    <!-- Buttons to control -->
-                    <Grid 
-                        Grid.Row="2"
-                        ColumnDefinitions="Auto, Auto, Auto"
-                        HorizontalAlignment="Right">
-                        
-                        <Button 
-                            Grid.Column="0"
-                            Content="Tilføj"
-                            Command="{Binding SendTestCommand}"></Button>
-                        <Button 
-                            Grid.Column="1"
-                            Content="Opdater"></Button>
-                        <Button 
-                            Grid.Column="2"
-                            Content="Slet"></Button>
-                    </Grid>
-                </Grid>
-                
+                <!-- Indlæser EmployeesView.axaml -->
+                <views:EmployeesView/>
+
             </TabItem>
 
-            <!-- Tab 3 -->
+
+            <!-- Fane til visning af statistik -->
             <TabItem Header="Statistik">
-                <Grid Margin="25"
-                      RowDefinitions="Auto,Auto"
-                      RowSpacing="15">
 
-                    <!-- Header -->
-                    <TextBlock Grid.Row="0"
-                               Text="Statistik"
-                               FontSize="24"
-                               FontWeight="Bold"/>
-                    
+                <!-- Indlæser StatisticsView.axaml -->
+                <views:StatisticsView/>
 
-                    <!-- Vis statistik graf her -->
-                    
-                </Grid>
-                
             </TabItem>
 
         </TabControl>
 
     </Grid>
-
 
 </UserControl>
