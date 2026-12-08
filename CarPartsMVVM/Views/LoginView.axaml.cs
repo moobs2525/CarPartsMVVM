@@ -13,6 +13,7 @@ public partial class Login : Window
         InitializeComponent();
     }
 
+    //
     public void ShowPage (Control page)
     {
         Content = page;

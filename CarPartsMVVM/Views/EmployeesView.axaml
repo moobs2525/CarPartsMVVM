@@ -5,7 +5,7 @@
     <!--
         Auto = Overskriften fylder den nødvendige plads.
         *    = DataGrid bruger den resterende plads.
-        Auto = Knapperne fylder den nødvendige plads.
+        Auto = Knapperne fylder den nødvendige plads. 
     -->
     <Grid Margin="25"
           RowDefinitions="Auto,*,Auto"

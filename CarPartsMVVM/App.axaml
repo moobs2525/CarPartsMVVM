@@ -10,7 +10,7 @@
 
     <Application.Styles>
 
-        <!-- Standardtema til vores Avalonia-applikation -->
+        <!-- Standardtema til vores Avalonia-applikation  -->
         <FluentTheme />
 
         <!-- Tilføjer FluentTheme til vores DataGrid-tabeller.

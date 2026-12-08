@@ -24,7 +24,7 @@
                    HorizontalAlignment="Center"/>
         
 
-        <!-- Brugernavn -->
+        <!-- Brugernavn  -->
         <TextBlock Text="Brugernavn"/>
 
         <TextBox Text=""

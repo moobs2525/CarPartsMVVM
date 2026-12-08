@@ -30,7 +30,7 @@ public partial class MainPageModel : ObservableObject
 
     [ObservableProperty] private string _username = "Chef";
     [ObservableProperty] private string _password = "";
-    [ObservableProperty] private bool _loggedIn;
+    [ObservableProperty] private bool _loggedIn; 
     [ObservableProperty] private string _message = ""; 
 
     [ObservableProperty] private MedarbejderDto? _chosen;

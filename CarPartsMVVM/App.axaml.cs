@@ -10,7 +10,7 @@ namespace CarPartsMVVM;
 
 public partial class App : Application
 {
-    public static ApiClient Api { get; } = new("http://localhost:5444"); //  Adresse til Web Api
+    public static ApiClient Api { get; } = new("http://localhost:5444"); //  Adresse til Web Api 
     
     public override void Initialize()
     {

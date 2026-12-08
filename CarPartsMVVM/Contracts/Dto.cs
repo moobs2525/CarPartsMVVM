@@ -2,7 +2,7 @@
 
 namespace CarPartsMVVM;
 
-// DTO'er til Log in 
+// DTO'er til Log in  
 public record LoginRequest(string Username, string Password);
 public record LoginResponse(string Token, string Role);
 
