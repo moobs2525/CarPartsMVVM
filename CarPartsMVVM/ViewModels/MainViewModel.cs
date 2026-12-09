@@ -15,7 +15,50 @@ public partial class MainPageModel : ObservableObject
     private readonly ApiClient _api = App.Api;                                                                                                                                                   
                                                                                                                                                                                                           
       [ObservableProperty]                                                                                                                                                                                
-      private string _status = "";                                                                                                                                                                        
+      private string _status = "";   
+      
+      //------------------------------------------------------------------
+    
+        // Liste over opslag, som vises i vores DataGrid.
+        // ObservableCollection giver automatisk besked til View,
+        // når elementer tilføjes eller fjernes.
+      public ObservableCollection<PostDto> Posts { get; } = new();
+
+
+
+// Henter alle opslag fra API'et.
+
+      [RelayCommand]
+      public async Task LoadPostsAsync()
+      {
+          try
+          {
+              Status = "Henter produkter...";
+
+              // Henter alle opslag gennem vores ApiClient.
+              var posts = await _api.GetPostsAsync();
+
+              // Tømmer den eksisterende liste, så vi undgår
+              // dubletter, når produkterne indlæses igen.
+              Posts.Clear();
+
+              // Tilføjer hvert opslag til vores ObservableCollection.
+              foreach (var post in posts)
+              {
+                  Posts.Add(post);
+              }
+
+              // Viser antallet af hentede opslag.
+              Status = $"{Posts.Count} produkter hentet.";
+          }
+          catch (Exception ex)
+          {
+              // Viser en fejlbesked, hvis data ikke kunne hentes.
+              Status = $"Fejl ved hentning af produkter: {ex.Message}";
+          }
+      }
+      
+      //----------------------------------------------------------------------
                                                                                                                                                                                                           
       [RelayCommand]                                                                                                                                                                                      
       private async Task SendTestAsync()                                                                                                                                                                  
@@ -24,6 +67,230 @@ public partial class MainPageModel : ObservableObject
           catch (HttpRequestException ex) { Status = $"Fejl: {ex.Message}"; }                                                                                                                             
       }
     
+      //-- til employee delen------
+      // Indeholder de medarbejdere, som vises i EmployeesView.
+        // ObservableCollection informerer automatisk View,
+        // når medarbejdere tilføjes eller fjernes fra listen.
+      public ObservableCollection<EmployeeReadDto> Employees { get; }
+          = new();
+      
+      // Statusbesked til EmployeesView.
+      [ObservableProperty]
+      private string _employeeStatus = "";
+      
+      // Henter medarbejdere fra API'et og opdaterer vores collection.
+      [RelayCommand]
+      public async Task LoadEmployeesAsync()
+      {
+          try
+          {
+              EmployeeStatus = "Henter medarbejdere...";
+
+              // Henter medarbejdere gennem ApiClient.
+              var employees = await _api.GetEmployeesAsync();
+
+              // Fjerner tidligere data, så vi undgår dubletter.
+              Employees.Clear();
+
+              // Tilføjer hver medarbejder til vores ObservableCollection.
+              foreach (var employee in employees)
+              {
+                  Employees.Add(employee);
+              }
+
+              // Viser antallet af hentede medarbejdere.
+              EmployeeStatus = $"{Employees.Count} medarbejdere hentet.";
+          }
+          catch (Exception ex)
+          {
+              EmployeeStatus = $"Fejl ved hentning af medarbejdere: {ex.Message}";
+          }
+      }
+      //------------------------NY KODE START------------------------
+
+// Indeholder den medarbejder, som er valgt i DataGrid.
+[ObservableProperty]
+private EmployeeReadDto? _selectedEmployee;
+
+
+//------------------------------------------------------------
+// Properties til oprettelse og opdatering af medarbejdere.
+// ObservableProperty genererer automatisk public properties,
+// som vi kan anvende til binding i vores axml.
+
+[ObservableProperty]
+private string _employeeName = "";
+
+[ObservableProperty]
+private string _employeeUsername = "";
+
+[ObservableProperty]
+private string _employeePassword = "";
+
+
+[ObservableProperty]
+private EmployeeRoles _employeeRole = EmployeeRoles.standard;
+
+public EmployeeRoles[] EmployeeRoleOptions { get; }
+    = Enum.GetValues<EmployeeRoles>();
+
+[ObservableProperty]
+private string _employeeStreet = "";
+
+[ObservableProperty]
+private string _employeeCity = "";
+
+[ObservableProperty]
+private string _employeePostalCode = "";
+
+
+//------------------------------------------------------------
+
+// Opretter en ny medarbejder gennem vores ApiClient.
+[RelayCommand]
+public async Task CreateEmployeeAsync()
+{
+    try
+    {
+        // Kontrollerer, at de nødvendige felter er udfyldt.
+        if (string.IsNullOrWhiteSpace(EmployeeName) ||
+            string.IsNullOrWhiteSpace(EmployeeUsername) ||
+            string.IsNullOrWhiteSpace(EmployeePassword))
+        {
+            EmployeeStatus = "Navn, brugernavn og adgangskode skal udfyldes.";
+            return;
+        }
+
+        EmployeeStatus = "Opretter medarbejder...";
+
+        // Sender medarbejderens oplysninger til ApiClient.
+        await _api.CreateEmployeeAsync(
+            EmployeeName,
+            (int)EmployeeRole,
+            EmployeeUsername,
+            EmployeePassword,
+            EmployeeStreet,
+            EmployeeCity,
+            EmployeePostalCode);
+
+        // Nulstiller indtastningsfelterne.
+        ClearEmployeeFields();
+
+        // Henter medarbejderne igen, så DataGrid opdateres.
+        await LoadEmployeesAsync();
+    }
+    catch (Exception ex)
+    {
+        EmployeeStatus = $"Fejl ved oprettelse: {ex.Message}";
+    }
+}
+
+
+//------------------------------------------------------------
+
+// Opdaterer den valgte medarbejders navn
+// og eventuelt adgangskode.
+[RelayCommand]
+public async Task UpdateEmployeeAsync()
+{
+    try
+    {
+        // Kontrollerer, at der er valgt en medarbejder,
+        // og at medarbejderen har et gyldigt ID.
+        if (SelectedEmployee == null ||
+            string.IsNullOrWhiteSpace(SelectedEmployee._Id))
+        {
+            EmployeeStatus = "Vælg en medarbejder med et gyldigt ID.";
+            return;
+        }
+
+        // Kontrollerer, at medarbejderens navn er udfyldt.
+        if (string.IsNullOrWhiteSpace(EmployeeName))
+        {
+            EmployeeStatus = "Medarbejderens navn skal udfyldes.";
+            return;
+        }
+
+        EmployeeStatus = "Opdaterer medarbejder...";
+
+        // Sender medarbejderens ID, navn og eventuelle
+        // nye adgangskode til ApiClient.
+        await _api.UpdateEmployeeAsync(
+            SelectedEmployee._Id,
+            EmployeeName,
+            EmployeePassword);
+
+        // Nulstiller indtastningsfelterne.
+        ClearEmployeeFields();
+
+        // Opdaterer medarbejderlisten i DataGrid.
+        await LoadEmployeesAsync();
+    }
+    catch (Exception ex)
+    {
+        EmployeeStatus = $"Fejl ved opdatering: {ex.Message}";
+    }
+}
+
+
+//------------------------------------------------------------
+
+// Sletter den valgte medarbejder.
+// Denne metode skal først forbindes til brugerfladen,
+// når vi har lavet et bekræftelsesvindue.
+[RelayCommand]
+public async Task DeleteEmployeeAsync()
+{
+    try
+    {
+        // Kontrollerer, at der er valgt en medarbejder,
+        // og at medarbejderen har et gyldigt ID.
+        if (SelectedEmployee == null ||
+            string.IsNullOrWhiteSpace(SelectedEmployee._Id))
+        {
+            EmployeeStatus = "Vælg en medarbejder med et gyldigt ID.";
+            return;
+        }
+
+        EmployeeStatus = "Sletter medarbejder...";
+
+        // Sender medarbejderens ID til ApiClient.
+        await _api.DeleteEmployeeAsync(SelectedEmployee._Id);
+
+        // Fjerner den valgte medarbejder.
+        SelectedEmployee = null;
+
+        // Nulstiller indtastningsfelterne.
+        ClearEmployeeFields();
+
+        // Henter medarbejderne igen, så DataGrid opdateres.
+        await LoadEmployeesAsync();
+    }
+    catch (Exception ex)
+    {
+        EmployeeStatus = $"Fejl ved sletning: {ex.Message}";
+    }
+}
+
+
+//------------------------------------------------------------
+
+// Nulstiller vores indtastningsfelter.
+public void ClearEmployeeFields()
+{
+    EmployeeName = "";
+    EmployeeUsername = "";
+    EmployeePassword = "";
+    EmployeeStreet = "";
+    EmployeeCity = "";
+    EmployeePostalCode = "";
+
+    // Nulstiller rollen til almindelig medarbejder.
+    EmployeeRole = EmployeeRoles.standard;
+}
+
+
+//------------------------NY KODE SLUT------------------------
     
     /*
     private readonly ApiClient _apiClient = new("https://localhost:5444");

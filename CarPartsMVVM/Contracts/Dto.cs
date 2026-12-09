@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System;
 
 namespace CarPartsMVVM;
 
@@ -18,3 +19,90 @@ public record ProduktDto(string Stelnummer, string Brand, string Model, int Year
 // DTO'er tilstatistik
 public record StatDto(string Name, int ProductPosts );
 public record StatSvar(List<StatDto> TopMedarbejdere, List<StatDto> Categories);
+
+// -------------------------------------------------------
+// DTO til modtagelse af opslag fra API'et.
+// Indeholder både information om opslaget og produktet.
+// -------------------------------------------------------
+//----- alt under her er nyt ----------
+public class PostDto
+{
+    // Opslagets unikke ID.
+    public string? _Id { get; set; }
+
+    // Opslagets titel eller overskrift.
+    public string? _Title { get; set; }
+
+    // Dato og tidspunkt for oprettelse af opslaget.
+    public DateTime _DateTime { get; set; }
+
+    // Produktet, som er tilknyttet opslaget.
+    public ProductDto? _Product { get; set; }
+}
+
+
+// DTO til modtagelse af produktinformation fra API'et.
+
+public class ProductDto
+{
+    public string? _VinNumber { get; set; }
+    
+    public string? _Name { get; set; }
+    
+    public decimal _Price { get; set; }
+    
+    public ProductState _ProductState { get; set; }
+    
+    public string? _Brand { get; set; }
+    
+    public string? _Model { get; set; }
+    
+    public int _Year { get; set; }
+}
+
+
+
+// Enum til beskrivelse af reservedelens stand.
+// Skal matche værdierne i API'ets ProductState.
+public enum ProductState
+{
+    Fejlfri = 0,
+    Brugt = 1,
+    Restureret = 2
+}
+
+// DTO til modtagelse af medarbejdere fra API'et.
+public class EmployeeReadDto
+{
+    // Medarbejderens unikke ID.
+    public string? _Id { get; set; }
+
+    // Medarbejderens fulde navn.
+    public string? _Name { get; set; }
+
+    // Medarbejderens rolle.
+    public EmployeeRoles _Role { get; set; }
+
+    // Medarbejderens brugernavn.
+    public string? _Username { get; set; }
+
+    // Medarbejderens adresse.
+    public AddressDto? _Address { get; set; }
+}
+
+// DTO til medarbejderens adresse.
+public class AddressDto
+{
+    public string? _Street { get; set; }
+
+    public string? _City { get; set; }
+
+    public string? _PostalCode { get; set; }
+}
+
+// Roller, som matcher API'ets EmployeeRoles enum.
+public enum EmployeeRoles
+{
+    admin = 0,
+    standard = 1
+}

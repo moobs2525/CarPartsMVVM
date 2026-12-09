@@ -10,7 +10,23 @@
     <Grid Margin="25"
           RowDefinitions="Auto,*,Auto"
           RowSpacing="15">
+        
+        <!--         skal slettes     fra her                -->
+        <!-- Overskrift og status for indlæsning af produkter -->
+        <StackPanel Grid.Row="0"
+                    Spacing="5"
+                    x:CompileBindings="False">
 
+            <TextBlock Text="Produkter"
+                       FontSize="24"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="{Binding Status}"
+                       FontSize="14"/>
+
+        </StackPanel>
+        <!--         skal slettes   til her                  -->
+        
         <!-- Overskrift -->
         <TextBlock Grid.Row="0"
                    Text="Produkter"
@@ -20,6 +36,8 @@
 
         <!-- Tabel til visning af produkter fra MongoDB -->
         <DataGrid Grid.Row="1"
+                  x:CompileBindings="False"
+                  ItemsSource="{Binding Posts}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   SelectionMode="Single"
@@ -35,39 +53,48 @@
 
                 <!-- Bilens stelnummer -->
                 <DataGridTextColumn Header="Stelnummer"
-                                    Width="120"/>
+                                    Binding="{Binding _Product._VinNumber}"
+                                    Width="200"/>
 
-                <!-- Produktets titel eller overskrift -->
-                <DataGridTextColumn Header="Titel"
-                                    Width="100"/>
+                <!-- Opslagets titel eller overskrift -->
+                <DataGridTextColumn Header="Produkt"
+                                    Binding="{Binding _Title}"
+                                    Width="140"/>
 
                 <!-- Bilens mærke -->
-                <DataGridTextColumn Header="Brand"
-                                    Width="80"/>
+                <DataGridTextColumn Header="Mærke"
+                                    Binding="{Binding _Product._Brand}"
+                                    Width="100"/>
 
                 <!-- Bilens model -->
                 <DataGridTextColumn Header="Model"
-                                    Width="80"/>
+                                    Binding="{Binding _Product._Model}"
+                                    Width="100"/>
 
                 <!-- Bilens årgang -->
-                <DataGridTextColumn Header="Year"
-                                    Width="80"/>
+                <DataGridTextColumn Header="Årgang"
+                                    Binding="{Binding _Product._Year}"
+                                    Width="90"/>
 
                 <!-- Reservedelens stand -->
                 <DataGridTextColumn Header="Varens stand"
+                                    Binding="{Binding _Product._ProductState}"
                                     Width="120"/>
 
                 <!-- Produktets pris -->
                 <DataGridTextColumn Header="Pris"
-                                    Width="80"/>
+                                    Binding="{Binding _Product._Price}"
+                                    Width="120"/>
 
                 <!-- Dato for oprettelse af opslag -->
                 <DataGridTextColumn Header="Dato"
-                                    Width="80"/>
+                                    Binding="{Binding _DateTime, StringFormat='{}{0:dd-MM-yyyy HH:mm}'}"
+                                    Width="160"/>
 
-                <!-- Produktets unikke ID -->
-                <DataGridTextColumn Header="ProduktID"
-                                    Width="110"/>
+                <!-- Opslagets unikke ID -->
+                <DataGridTextColumn Header="OpslagsID"
+                                    Binding="{Binding _Id}"
+                                    Width="170"/>
 
             </DataGrid.Columns>
 
