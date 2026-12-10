@@ -106,7 +106,7 @@ public partial class MainPageModel : ObservableObject
               EmployeeStatus = $"Fejl ved hentning af medarbejdere: {ex.Message}";
           }
       }
-      //------------------------NY KODE START------------------------
+      //-------------------------------------------------------
 
 // Indeholder den medarbejder, som er valgt i DataGrid.
 [ObservableProperty]
@@ -114,7 +114,7 @@ private EmployeeReadDto? _selectedEmployee;
 
 
 //------------------------------------------------------------
-// Properties til oprettelse og opdatering af medarbejdere.
+// Properties til oprettelse af medarbejdere.
 // ObservableProperty genererer automatisk public properties,
 // som vi kan anvende til binding i vores axml.
 
@@ -188,92 +188,6 @@ public async Task CreateEmployeeAsync()
 
 //------------------------------------------------------------
 
-// Opdaterer den valgte medarbejders navn
-// og eventuelt adgangskode.
-[RelayCommand]
-public async Task UpdateEmployeeAsync()
-{
-    try
-    {
-        // Kontrollerer, at der er valgt en medarbejder,
-        // og at medarbejderen har et gyldigt ID.
-        if (SelectedEmployee == null ||
-            string.IsNullOrWhiteSpace(SelectedEmployee._Id))
-        {
-            EmployeeStatus = "Vælg en medarbejder med et gyldigt ID.";
-            return;
-        }
-
-        // Kontrollerer, at medarbejderens navn er udfyldt.
-        if (string.IsNullOrWhiteSpace(EmployeeName))
-        {
-            EmployeeStatus = "Medarbejderens navn skal udfyldes.";
-            return;
-        }
-
-        EmployeeStatus = "Opdaterer medarbejder...";
-
-        // Sender medarbejderens ID, navn og eventuelle
-        // nye adgangskode til ApiClient.
-        await _api.UpdateEmployeeAsync(
-            SelectedEmployee._Id,
-            EmployeeName,
-            EmployeePassword);
-
-        // Nulstiller indtastningsfelterne.
-        ClearEmployeeFields();
-
-        // Opdaterer medarbejderlisten i DataGrid.
-        await LoadEmployeesAsync();
-    }
-    catch (Exception ex)
-    {
-        EmployeeStatus = $"Fejl ved opdatering: {ex.Message}";
-    }
-}
-
-
-//------------------------------------------------------------
-
-// Sletter den valgte medarbejder.
-// Denne metode skal først forbindes til brugerfladen,
-// når vi har lavet et bekræftelsesvindue.
-[RelayCommand]
-public async Task DeleteEmployeeAsync()
-{
-    try
-    {
-        // Kontrollerer, at der er valgt en medarbejder,
-        // og at medarbejderen har et gyldigt ID.
-        if (SelectedEmployee == null ||
-            string.IsNullOrWhiteSpace(SelectedEmployee._Id))
-        {
-            EmployeeStatus = "Vælg en medarbejder med et gyldigt ID.";
-            return;
-        }
-
-        EmployeeStatus = "Sletter medarbejder...";
-
-        // Sender medarbejderens ID til ApiClient.
-        await _api.DeleteEmployeeAsync(SelectedEmployee._Id);
-
-        // Fjerner den valgte medarbejder.
-        SelectedEmployee = null;
-
-        // Nulstiller indtastningsfelterne.
-        ClearEmployeeFields();
-
-        // Henter medarbejderne igen, så DataGrid opdateres.
-        await LoadEmployeesAsync();
-    }
-    catch (Exception ex)
-    {
-        EmployeeStatus = $"Fejl ved sletning: {ex.Message}";
-    }
-}
-
-
-//------------------------------------------------------------
 
 // Nulstiller vores indtastningsfelter.
 public void ClearEmployeeFields()
@@ -290,7 +204,7 @@ public void ClearEmployeeFields()
 }
 
 
-//------------------------NY KODE SLUT------------------------
+//-----------------------------------------------
     
     /*
     private readonly ApiClient _apiClient = new("https://localhost:5444");
