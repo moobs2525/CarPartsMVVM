@@ -1,9 +1,102 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="CarPartsMVVM.Views.StatisticsView">
-    
-    <!--
-        skal laves
-    -->
-    
+             xmlns:carPartsMvvm="clr-namespace:CarPartsMVVM"
+             x:Class="CarPartsMVVM.Views.StatisticsView"
+             xmlns:views="using:CarPartsMVVM.Views">
+
+        <UserControl.Styles>
+                <!-- Valgt årstalsknap: samme blå som søjlerne -->
+                <Style Selector="RadioButton.aarKnap:checked /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#3B82F6"/>
+                        <Setter Property="Foreground" Value="White"/>
+                </Style>
+
+                <!-- Bliv blå, også når musen er over den valgte knap -->
+                <Style Selector="RadioButton.aarKnap:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#2563EB"/>
+                        <Setter Property="Foreground" Value="White"/>
+                </Style>
+        </UserControl.Styles>
+
+        <Grid Margin="25"
+              RowDefinitions="Auto,Auto,*"
+              RowSpacing="15">
+
+        <!-- Overskrift -->
+        <TextBlock Grid.Row="0"
+                   Text="Statistik for antal oprettede produkter pr. måned"
+                   FontSize="14"
+                   FontWeight="Bold"/>
+        
+        <!-- Knapper til valg af årstal -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+
+                <!-- RadioButtons med samme GroupName: kun én kan være valgt ad gangen.
+                     Theme låner ToggleButton-udseendet, så de ligner almindelige knapper. -->
+                <RadioButton Classes="aarKnap"
+                             GroupName="Aar"
+                             Theme="{StaticResource {x:Type ToggleButton}}"
+                             Content="2025"
+                             IsChecked="True"
+                             Width="100"
+                             HorizontalContentAlignment="Center"/>
+
+                <RadioButton Classes="aarKnap"
+                             GroupName="Aar"
+                             Theme="{StaticResource {x:Type ToggleButton}}"
+                             Content="2024"
+                             Width="100"
+                             HorizontalContentAlignment="Center"/>
+
+                <RadioButton Classes="aarKnap"
+                             GroupName="Aar"
+                             Theme="{StaticResource {x:Type ToggleButton}}"
+                             Content="2023"
+                             Width="100"
+                             HorizontalContentAlignment="Center"/>
+
+        </StackPanel>
+
+
+        <!-- Chart lign-->
+        <ItemsControl x:Name="StatistikListe" Grid.Row="2">
+
+                <!-- Læg søjlerne vandret ved siden af hinanden, lige brede -->
+                <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="views:StatistikPunkt">
+                                <!-- * = søjlen fylder højden, Auto = plads til navnet -->
+                                <Grid RowDefinitions="*,Auto" Margin="4,0">
+
+                                        <!-- Selve søjlen (lodret ProgressBar for nem skalering) -->
+                                        <ProgressBar Grid.Row="0"
+                                                     Orientation="Vertical"
+                                                     Minimum="0"
+                                                     Maximum="100"
+                                                     Value="{Binding Vaerdi}"
+                                                     Width="24"
+                                                     HorizontalAlignment="Center"
+                                                     Foreground="#3B82F6"/>
+
+                                        <!-- Navn på kategorien under søjlen -->
+                                        <TextBlock Grid.Row="1"
+                                                   Text="{Binding Navn}"
+                                                   HorizontalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,4,0,0"/>
+                                </Grid>
+                        </DataTemplate>
+                </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
+
+    </Grid>
 </UserControl>
