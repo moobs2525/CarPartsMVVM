@@ -3,12 +3,26 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Net;
 
 namespace CarPartsMVVM.Models;
 
 public class ApiClient(string url)
 {
-    private readonly HttpClient _http = new()
+    // HttpClient anvendes til kommunikation med vores API.
+    private readonly HttpClient _http = new(new HttpClientHandler
+    {
+        // Gemmer cookies, som modtages fra API'et.
+        CookieContainer = new CookieContainer(),
+
+        // Sørger for, at cookies automatisk sendes
+        // med efterfølgende requests til API'et.
+        UseCookies = true,
+
+        // Forhindrer automatisk viderestilling,
+        // så vi kan kontrollere API'ets HTTP-statuskoder.
+        AllowAutoRedirect = false
+    })
     {
         BaseAddress = new Uri(url)
     };
@@ -21,19 +35,47 @@ public class ApiClient(string url)
         return await response.Content.ReadAsStringAsync();
     }
 
-    // Sender det indtastede brugernavn & kode til API'et,
-    // som printer det i konsollen.
+
+    // Sender medarbejderens loginoplysninger til API'et.
+    // Ved korrekt login modtager vores HttpClient
+    // en authentication-cookie.
     public async Task<string> SendUsernameAsync(
         string username, string password)
     {
+        // Sender brugernavn og adgangskode som JSON.
         var response = await _http.PostAsJsonAsync(
-            "/testAvalonia", new LoginRequest(username, password));
+            "/Login", new LoginRequest(username, password));
 
+        // Kaster en exception, hvis login mislykkes.
         response.EnsureSuccessStatusCode();
 
+        // Returnerer API'ets svar.
         return await response.Content.ReadAsStringAsync();
     }
+    
+    // Kontrollerer, om den medarbejder, der er logget ind,
+    // har administratorrettigheder.
+    public async Task<bool> CheckAdminAsync()
+    {
+        // Sender en GET-request til API'et.
+        // Authentication-cookien medsendes automatisk.
+        var response = await _http.GetAsync("/checkAdmin");
+        
+        // Returnerer true, hvis API'et godkender
+        // medarbejderens administratorrettigheder.
+        return response.StatusCode == HttpStatusCode.OK;
+    }
+    
+    // Logger medarbejderen ud gennem API'et.
+    public async Task LogoutAsync()
+    {
+        // API'et afslutter brugerens authentication-session
+        // ved at fjerne authentication-cookien hos klienten.
+        var response = await _http.GetAsync("/logout");
 
+        // Kontrollerer, om logout lykkedes.
+        response.EnsureSuccessStatusCode();
+    }
 
     //-----------------ny del----------------------
 
@@ -41,7 +83,7 @@ public class ApiClient(string url)
     public async Task<List<PostDto>> GetPostsAsync()
     {
         // Sender en HTTP GET-request til API'et.
-        var response = await _http.GetAsync("/testGetAvalonia");
+        var response = await _http.GetAsync("/testGet");
 
         // Kontrollerer, om API'et returnerer en successtatus.
         response.EnsureSuccessStatusCode();
@@ -62,8 +104,7 @@ public class ApiClient(string url)
     public async Task<List<EmployeeReadDto>> GetEmployeesAsync()
     {
         // Sender en HTTP GET-request til vores endpoint.
-        var response = await _http.GetAsync(
-            "/testGetEmployeesAvalonia");
+        var response = await _http.GetAsync("/getEmployees");
 
         // Kaster en exception, hvis API'et returnerer en fejl.
         response.EnsureSuccessStatusCode();
@@ -113,8 +154,7 @@ public class ApiClient(string url)
 
         // Sender medarbejderens oplysninger som JSON
         // gennem en HTTP POST-request.
-        var response = await _http.PostAsJsonAsync(
-            "/testCreateEmployeeAvalonia", employee);
+        var response = await _http.PostAsJsonAsync("/createEmployee", employee);;
 
         // Kontrollerer, om medarbejderen er blevet oprettet.
         response.EnsureSuccessStatusCode();
@@ -123,4 +163,63 @@ public class ApiClient(string url)
         return await response.Content.ReadAsStringAsync();
     }
     
+    //---------------- Slet medarbejder ----------------
+
+// Sletter en eksisterende medarbejder gennem API'et.
+    public async Task<string> DeleteEmployeeAsync(string id)
+    {
+        // Sender en HTTP DELETE-request til API'et.
+        // Medarbejderens ID medsendes i URL'en.
+        var response = await _http.DeleteAsync(
+            $"/deleteEmployee/{Uri.EscapeDataString(id)}");
+
+        // Kontrollerer, om medarbejderen blev slettet.
+        response.EnsureSuccessStatusCode();
+
+        // Returnerer API'ets svar.
+        return await response.Content.ReadAsStringAsync();
+    }
+    //---------------- Opdater medarbejder ----------------
+
+// Opdaterer en eksisterende medarbejder gennem API'et.
+    public async Task<string> UpdateEmployeeAsync(
+        string id,
+        string name,
+        int role,
+        string username,
+        string password,
+        string street,
+        string city,
+        string postalCode)
+    {
+        // Opretter et objekt med medarbejderens oplysninger.
+        // Strukturen matcher UpdateEmployeeDTO i vores API.
+        var employee = new
+        {
+            _Name = name,
+            _Role = role,
+            _Username = username,
+            _Password = password,
+
+            _Address = new
+            {
+                _Street = street,
+                _City = city,
+                _PostalCode = postalCode
+            }
+        };
+
+        // Sender medarbejderens oplysninger som JSON
+        // gennem en HTTP PUT-request.
+        // Medarbejderens ID medsendes i URL'en.
+        var response = await _http.PutAsJsonAsync(
+            $"/updateEmployee/{Uri.EscapeDataString(id)}",
+            employee);
+
+        // Kontrollerer, om medarbejderen er blevet opdateret.
+        response.EnsureSuccessStatusCode();
+
+        // Returnerer API'ets svar.
+        return await response.Content.ReadAsStringAsync();
+    }
 }

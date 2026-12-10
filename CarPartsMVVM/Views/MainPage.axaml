@@ -29,10 +29,12 @@
                            VerticalAlignment="Center"/>
 
                 <!-- Logud-knap -->
-                <!-- Funktionaliteten tilføjes senere -->
+                <!-- Kalder LogoutButton_OnClick, når administratoren logger ud. -->
                 <Button Grid.Column="1"
                         Content="Log ud"
-                        VerticalAlignment="Center"/>
+                        VerticalAlignment="Center"
+                        x:Name="LogoutButton"
+                        Click="LogoutButton_OnClick"/>
 
             </Grid>
 

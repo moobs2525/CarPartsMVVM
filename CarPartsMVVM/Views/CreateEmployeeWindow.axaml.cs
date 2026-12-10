@@ -17,12 +17,16 @@ public partial class CreateEmployeeWindow : Window
     // Kaldes, når administratoren trykker på Annuller.
     private void Cancel_Click(object? sender, RoutedEventArgs e)
     {
-        // Forhindrer lukning via Annuller,
-        // mens en oprettelse er i gang.
-        if (DataContext is MainPageModel viewModel &&
-            viewModel.CreateEmployeeCommand.IsRunning)
+        // Kontrollerer, at vores DataContext er MainPageModel.
+        if (DataContext is MainPageModel viewModel)
         {
-            return;
+            // Forhindrer lukning, mens en handling er i gang.
+            if (viewModel.CreateEmployeeCommand.IsRunning ||
+                viewModel.UpdateEmployeeCommand.IsRunning ||
+                viewModel.DeleteEmployeeCommand.IsRunning)
+            {
+                return;
+            }
         }
 
         // Lukker vinduet.

@@ -1,6 +1,7 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
 using CarPartsMVVM.ViewModels;
+using System.Threading.Tasks;
 
 namespace CarPartsMVVM.Views;
 
@@ -60,21 +61,59 @@ public partial class EmployeesView : UserControl
     //------------------------------------------------
 
 
-    //------------------------------------------------------------
-
-
-// Midlertidig metode til opdatering af medarbejdere.
-// Funktionaliteten implementeres senere.
-    private void UpdateEmployee_Click(object? sender, RoutedEventArgs e)
+// Kaldes, når administratoren trykker på Opdater.
+    private async void UpdateEmployee_Click(
+        object? sender, RoutedEventArgs e)
     {
-    
+        await OpenSelectedEmployeeWindowAsync();
     }
 
-    // Midlertidig metode til sletning af medarbejdere.
-// Funktionaliteten implementeres senere.
-    private void DeleteEmployee_Click(object? sender, RoutedEventArgs e)
+
+// Kaldes, når administratoren trykker på Slet.
+    private async void DeleteEmployee_Click(
+        object? sender, RoutedEventArgs e)
     {
-    
+        await OpenSelectedEmployeeWindowAsync();
+    }
+    // Åbner administrationsvinduet med oplysninger
+// fra den valgte medarbejder i DataGrid.
+    private async Task OpenSelectedEmployeeWindowAsync()
+    {
+        // Kontrollerer, at vores DataContext er MainPageModel.
+        if (DataContext is not MainPageModel viewModel)
+        {
+            return;
+        }
+
+        // Finder hovedvinduet, som EmployeesView befinder sig i.
+        if (TopLevel.GetTopLevel(this) is not Window parentWindow)
+        {
+            return;
+        }
+
+        // Overfører oplysninger fra den valgte medarbejder.
+        // Hvis ingen medarbejder er valgt, åbnes vinduet ikke.
+        if (!viewModel.LoadSelectedEmployeeFields())
+        {
+            return;
+        }
+
+        // Genbruger vores eksisterende CreateEmployeeWindow.
+        var employeeWindow = new CreateEmployeeWindow
+        {
+            DataContext = viewModel
+        };
+
+        try
+        {
+            // Åbner vinduet som en dialog.
+            await employeeWindow.ShowDialog(parentWindow);
+        }
+        finally
+        {
+            // Nulstiller oplysningerne, når vinduet lukkes.
+            viewModel.ClearEmployeeFields();
+        }
     }
     
 }

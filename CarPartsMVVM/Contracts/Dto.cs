@@ -4,7 +4,7 @@ using System;
 namespace CarPartsMVVM;
 
 // DTO'er til Log in 
-public record LoginRequest(string Username, string Password);
+public record LoginRequest(string _Username, string _Password);
 public record LoginResponse(string Token, string Role);
 
 // DTO'er til AdminKlient
@@ -72,6 +72,7 @@ public enum ProductState
 }
 
 // DTO til modtagelse af medarbejdere fra API'et.
+// DTO til modtagelse af medarbejdere fra API'et.
 public class EmployeeReadDto
 {
     // Medarbejderens unikke ID.
@@ -85,6 +86,9 @@ public class EmployeeReadDto
 
     // Medarbejderens brugernavn.
     public string? _Username { get; set; }
+
+    // Medarbejderens adgangskode.
+    public string? _Password { get; set; }
 
     // Medarbejderens adresse.
     public AddressDto? _Address { get; set; }

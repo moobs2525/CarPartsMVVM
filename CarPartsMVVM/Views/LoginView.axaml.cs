@@ -1,10 +1,8 @@
-﻿using Avalonia;
+﻿using System.Net;
+using System.Net.Http;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
-
 using CarPartsMVVM.ViewModels;
-
 
 namespace CarPartsMVVM.Views;
 
@@ -15,65 +13,104 @@ public partial class Login : Window
         InitializeComponent();
     }
 
-    public void ShowPage (Control page)
+    // Udskifter indholdet i vores vindue.
+    public void ShowPage(Control page)
     {
         Content = page;
     }
-    
-    /*
-    private async void LoginButton_OnClick(object? sender, RoutedEventArgs e) //
+
+    // Kaldes, når medarbejderen trykker på Login-knappen.
+    private async void LoginButton_OnClick(
+        object? sender, RoutedEventArgs e)
     {
+        // Kontrollerer, at begge felter er udfyldt.
+        if (string.IsNullOrWhiteSpace(Username.Text) ||
+            string.IsNullOrWhiteSpace(Password.Text))
+        {
+            StatusText.Text =
+                "Indtast brugernavn og adgangskode.";
+
+            return;
+        }
+
+        // Forhindrer flere loginforsøg på samme tid.
+        LoginButton.IsEnabled = false;
+
         try
         {
-            await App.Api.SendUsernameAsync(Username.Text, Password.Text );
-            ShowPage(new MainPage());
-            
-        }
-        catch
-        {
-            StatusText.Text = "Fejl i brugernavn eller kode";
-        }
-    }
-    */
-    
-   
-    // denne del skal slettes, det er for at springe login over
-    private async void LoginButton_OnClick(
-        object? sender,
-        RoutedEventArgs e)
-    {
-        // Midlertidigt login til test under udvikling.
-        // Det rigtige login genaktiveres senere.
+            StatusText.Text = "Logger ind...";
 
-#if DEBUG
+            // Sender loginoplysninger til API'et.
+            await App.Api.SendUsernameAsync(
+                Username.Text, Password.Text);
 
-        if (DataContext is MainPageModel viewModel)
-        {
-            // Opretter hovedsiden med vores eksisterende ViewModel.
-            var mainPage = new MainPage
+            // Kontrollerer administratorrettigheder
+            // gennem API'ets admin-policy.
+            bool isAdmin = await App.Api.CheckAdminAsync();
+
+            // Hvis medarbejderen ikke har administratoradgang,
+            // afsluttes login-sessionen.
+            if (!isAdmin)
             {
-                DataContext = viewModel
-            };
+                await App.Api.LogoutAsync();
 
-            // Viser hovedsiden.
-            ShowPage(mainPage);
+                StatusText.Text =
+                    "Kun administratorer har adgang, eller login kunne ikke bekræftes.";
 
-            // Henter alle produkter fra API'et.
-            await viewModel.LoadPostsAsync();
-            await viewModel.LoadEmployeesAsync();
+                return;
+            }
+
+            // Kontrollerer, at vores ViewModel er tilgængelig.
+            if (DataContext is MainPageModel viewModel)
+            {
+                // Opretter hovedsiden med vores eksisterende ViewModel.
+                var mainPage = new MainPage
+                {
+                    DataContext = viewModel
+                };
+
+                // Fjerner adgangskoden fra loginfeltet.
+                Password.Text = "";
+
+                // Viser hovedsiden.
+                ShowPage(mainPage);
+
+                // Henter alle produkter fra API'et.
+                await viewModel.LoadPostsAsync();
+
+                // Henter alle medarbejdere fra API'et.
+                await viewModel.LoadEmployeesAsync();
+            }
+            else
+            {
+                await App.Api.LogoutAsync();
+
+                StatusText.Text =
+                    "ViewModel blev ikke fundet.";
+            }
         }
-        else
+        catch (HttpRequestException ex)
         {
-            StatusText.Text = "ViewModel blev ikke fundet.";
+            // Kontrollerer, om API'et har afvist loginoplysningerne.
+            if (ex.StatusCode == HttpStatusCode.Unauthorized)
+            {
+                StatusText.Text =
+                    "Forkert brugernavn eller adgangskode.";
+            }
+            else
+            {
+                StatusText.Text =
+                    $"Fejl ved kommunikation med API: {ex.Message}";
+            }
         }
-
-#else
-
-    StatusText.Text = "Login er endnu ikke implementeret.";
-
-#endif
+        catch (System.Exception ex)
+        {
+            StatusText.Text = $"Fejl: {ex.Message}";
+        }
+        finally
+        {
+            // Aktiverer login-knappen igen.
+            LoginButton.IsEnabled = true;
+        }
     }
-    
-    // denne del skal også slettes det er for at spirnge logind over 
-    
 }

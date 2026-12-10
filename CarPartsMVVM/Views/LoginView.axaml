@@ -40,7 +40,7 @@
                  x:Name="Password"/>
 
         <!-- Status -->
-        <TextBlock Text="Fejl"
+        <TextBlock Text=""
                    FontSize="16"
                    TextWrapping="Wrap"
                    HorizontalAlignment="Center"
