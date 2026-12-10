@@ -1,0 +1,119 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarPartsMVVM.Views.CreateEmployeeWindow"
+        x:CompileBindings="False"
+        Title="Opret medarbejder"
+        Width="450"
+        Height="650"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Overskrift -->
+        <Border Grid.Row="0"
+                Background="#1565C0"
+                Padding="20">
+
+            <TextBlock Text="Opret medarbejder"
+                       Foreground="White"
+                       FontSize="24"
+                       FontWeight="Bold"/>
+
+        </Border>
+
+
+        <!-- ScrollViewer sikrer, at alle felter kan tilgås. -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Margin="25"
+                        Spacing="8">
+
+                <!-- Medarbejderens fulde navn -->
+                <TextBlock Text="Navn"/>
+
+                <TextBox Text="{Binding EmployeeName, Mode=TwoWay}"
+                         Watermark="Indtast medarbejderens navn"/>
+
+
+                <!-- Medarbejderens brugernavn -->
+                <TextBlock Text="Brugernavn"/>
+
+                <TextBox Text="{Binding EmployeeUsername, Mode=TwoWay}"
+                         Watermark="Indtast brugernavn"/>
+
+
+                <!-- Medarbejderens adgangskode -->
+                <TextBlock Text="Adgangskode"/>
+
+                <TextBox Text="{Binding EmployeePassword, Mode=TwoWay}"
+                         PasswordChar="*"
+                         Watermark="Indtast adgangskode"/>
+
+
+                <!-- Medarbejderens adresse -->
+                <TextBlock Text="Adresse"/>
+
+                <TextBox Text="{Binding EmployeeStreet, Mode=TwoWay}"
+                         Watermark="Indtast adresse"/>
+
+
+                <!-- Medarbejderens by -->
+                <TextBlock Text="By"/>
+
+                <TextBox Text="{Binding EmployeeCity, Mode=TwoWay}"
+                         Watermark="Indtast by"/>
+
+
+                <!-- Medarbejderens postnummer -->
+                <TextBlock Text="Postnummer"/>
+
+                <TextBox Text="{Binding EmployeePostalCode, Mode=TwoWay}"
+                         Watermark="Indtast postnummer"/>
+
+
+                <!-- Medarbejderens rolle -->
+                <TextBlock Text="Rolle"/>
+
+                <!-- Henter rollerne fra vores EmployeeRoles enum
+                     gennem ViewModel. -->
+                <ComboBox ItemsSource="{Binding EmployeeRoleOptions}"
+                          SelectedItem="{Binding EmployeeRole, Mode=TwoWay}"
+                          HorizontalAlignment="Stretch"/>
+
+
+                <!-- Viser status og eventuelle fejl fra ViewModel. -->
+                <TextBlock Text="{Binding EmployeeStatus}"
+                           TextWrapping="Wrap"
+                           Margin="0,10,0,0"/>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+
+        <!-- Knapper nederst i vinduet -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="25"
+                    Spacing="10">
+
+            <!-- Lukker vinduet uden at oprette medarbejderen. -->
+            <Button Content="Annuller"
+                    Width="100"
+                    Click="Cancel_Click"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Kalder CreateEmployeeCommand i ViewModel. -->
+            <Button Content="Opret"
+                    Width="100"
+                    Command="{Binding CreateEmployeeCommand}"
+                    HorizontalContentAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>
