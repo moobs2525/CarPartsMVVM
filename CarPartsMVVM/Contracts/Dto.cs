@@ -17,8 +17,9 @@ public record OpretProduktRequest(string Stelnummer, string Brand, string Model,
 public record ProduktDto(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
 
 // DTO'er tilstatistik
-public record StatDto(string Name, int ProductPosts );
-public record StatSvar(List<StatDto> TopMedarbejdere, List<StatDto> Categories);
+public record YearlyStatisticsDto(int Year, int[] PostsPerMonth);
+public record StatistikPunkt(string Navn, double Vaerdi);
+
 
 // -------------------------------------------------------
 // DTO til modtagelse af opslag fra API'et.

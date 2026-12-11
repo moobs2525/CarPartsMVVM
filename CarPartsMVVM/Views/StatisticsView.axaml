@@ -1,22 +1,11 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:carPartsMvvm="clr-namespace:CarPartsMVVM"
+             xmlns:root="using:CarPartsMVVM"
              x:Class="CarPartsMVVM.Views.StatisticsView"
-             xmlns:views="using:CarPartsMVVM.Views">
-
-        <UserControl.Styles>
-                <!-- Valgt årstalsknap: samme blå som søjlerne -->
-                <Style Selector="RadioButton.aarKnap:checked /template/ ContentPresenter#PART_ContentPresenter">
-                        <Setter Property="Background" Value="#3B82F6"/>
-                        <Setter Property="Foreground" Value="White"/>
-                </Style>
-
-                <!-- Bliv blå, også når musen er over den valgte knap -->
-                <Style Selector="RadioButton.aarKnap:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                        <Setter Property="Background" Value="#2563EB"/>
-                        <Setter Property="Foreground" Value="White"/>
-                </Style>
-        </UserControl.Styles>
+             xmlns:views="using:CarPartsMVVM.Views"
+             xmlns:vm="using:CarPartsMVVM.ViewModels"
+             x:DataType="vm:MainPageModel">
 
         <Grid Margin="25"
               RowDefinitions="Auto,Auto,*"
@@ -34,35 +23,22 @@
                     HorizontalAlignment="Right"
                     Spacing="10">
 
-                <!-- RadioButtons med samme GroupName: kun én kan være valgt ad gangen.
-                     Theme låner ToggleButton-udseendet, så de ligner almindelige knapper. -->
-                <RadioButton Classes="aarKnap"
-                             GroupName="Aar"
-                             Theme="{StaticResource {x:Type ToggleButton}}"
-                             Content="2025"
-                             IsChecked="True"
-                             Width="100"
-                             HorizontalContentAlignment="Center"/>
-
-                <RadioButton Classes="aarKnap"
-                             GroupName="Aar"
-                             Theme="{StaticResource {x:Type ToggleButton}}"
-                             Content="2024"
-                             Width="100"
-                             HorizontalContentAlignment="Center"/>
-
-                <RadioButton Classes="aarKnap"
-                             GroupName="Aar"
-                             Theme="{StaticResource {x:Type ToggleButton}}"
-                             Content="2023"
-                             Width="100"
-                             HorizontalContentAlignment="Center"/>
+                <!-- ComboBox til visning af årstal i en dropdown menu. -->
+                <ComboBox ItemsSource="{Binding StatistikAar}"                                         
+                          SelectedItem="{Binding ValgtAar}"                                            
+                          MaxDropDownHeight="100">                                                     
+                        <ComboBox.ItemTemplate>                                                            
+                                <DataTemplate x:DataType="root:YearlyStatisticsDto">                           
+                                        <TextBlock Text="{Binding Year}"/>                                         
+                                </DataTemplate>                                                                
+                        </ComboBox.ItemTemplate>                                                           
+                </ComboBox>
 
         </StackPanel>
 
 
         <!-- Chart lign-->
-        <ItemsControl x:Name="StatistikListe" Grid.Row="2">
+        <ItemsControl Grid.Row="2" ItemsSource="{Binding StatistikPunkter}">
 
                 <!-- Læg søjlerne vandret ved siden af hinanden, lige brede -->
                 <ItemsControl.ItemsPanel>
@@ -72,7 +48,7 @@
                 </ItemsControl.ItemsPanel>
 
                 <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="views:StatistikPunkt">
+                        <DataTemplate x:DataType="root:StatistikPunkt">
                                 <!-- * = søjlen fylder højden, Auto = plads til navnet -->
                                 <Grid RowDefinitions="*,Auto" Margin="4,0">
 
