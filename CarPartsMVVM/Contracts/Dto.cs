@@ -5,8 +5,7 @@ namespace CarPartsMVVM;
 
 // DTO'er til Log in  
 public record LoginRequest(string Username, string Password);
-// DTO'er til Log in 
-public record LoginRequest(string _Username, string _Password);
+
 public record LoginResponse(string Token, string Role);
 
 // DTO'er til AdminKlient

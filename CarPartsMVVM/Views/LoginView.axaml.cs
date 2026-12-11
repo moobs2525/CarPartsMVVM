@@ -13,9 +13,7 @@ public partial class Login : Window
         InitializeComponent();
     }
 
-    //
-    public void ShowPage (Control page)
-    // Udskifter indholdet i vores vindue.
+    
     public void ShowPage(Control page)
     {
         Content = page;
