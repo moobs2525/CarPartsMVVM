@@ -222,6 +222,7 @@ public class ApiClient(string url)
         // Returnerer API'ets svar.
         return await response.Content.ReadAsStringAsync();
     }
+    
     // Hent statistik fra MongoDB
     public async Task<List<YearlyStatisticsDto>>            
         GetStatisticsAsync()                                    

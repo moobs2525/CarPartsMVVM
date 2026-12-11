@@ -23,5 +23,3 @@ public partial class StatisticsView : UserControl
             await vm.LoadStatisticsCommand.ExecuteAsync(null);  
     }
 }
-
-

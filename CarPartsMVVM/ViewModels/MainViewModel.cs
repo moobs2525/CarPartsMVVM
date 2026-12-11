@@ -424,6 +424,4 @@ private string _employeePostalCode = "";
             StatistikPunkter.Add(new StatistikPunkt(maaned, hoejde));
         }
     }
-
-    
 }

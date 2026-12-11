@@ -3,9 +3,8 @@ using System;
 
 namespace CarPartsMVVM;
 
-// DTO'er til Log in  
-public record LoginRequest(string Username, string Password);
-
+// DTO'er til Log in 
+public record LoginRequest(string _Username, string _Password);
 public record LoginResponse(string Token, string Role);
 
 // DTO'er til AdminKlient
@@ -13,14 +12,14 @@ public record MedarbejderDto(string Username, string Role, bool IsActive, List<s
 public record OpretMedarbejderRequest(string Username, string Password, string Role);
 public record OpdaterMedarbejderRequest(bool IsActive, List<string> Access);
 
-// DTO'er til MobilKlient
-public record OpretProduktRequest(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
-public record ProduktDto(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
 
-// DTO'er tilstatistik
 public record YearlyStatisticsDto(int Year, int[] PostsPerMonth);
 public record StatistikPunkt(string Navn, double Vaerdi);
 
+
+// DTO'er til MobilKlient
+public record OpretProduktRequest(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
+public record ProduktDto(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
 
 // -------------------------------------------------------
 // DTO til modtagelse af opslag fra API'et.
