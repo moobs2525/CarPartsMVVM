@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Linq;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -377,99 +379,49 @@ private string _employeePostalCode = "";
 
 //-----------------------------------------------
     
-    /*
-    private readonly ApiClient _apiClient = new("https://localhost:5444");
-
-    [ObservableProperty] private string _username = "Chef";
-    [ObservableProperty] private string _password = "";
-    [ObservableProperty] private bool _loggedIn;
-    [ObservableProperty] private string _message = ""; 
-
-    [ObservableProperty] private MedarbejderDto? _chosen;
-    [ObservableProperty] private bool _active;
-    [ObservableProperty] private bool _accessProducts;
-    [ObservableProperty] private bool _accessStatistics;
+    // Hent statistikker og vis
     
-    [ObservableProperty] private string _newUserName = "";
-    [ObservableProperty] private string _newPassword = "";
-    [ObservableProperty] private string _newRole = "Lagermedarbejder";
-    
-    public string[] Roles { get; } = [ "Lagermedarbejder", "Chef" ];
-    public ObservableCollection<MedarbejderDto> Medarbejdere { get; } = [];
-    public ObservableCollection<string> Top { get; } = [];
-    public ObservableCollection<string> Categories { get; } = [];
-
-    // Styring af medarbejders adgang i systemet.
-    partial void OnChosenChanged(MedarbejderDto? value)
-    {
-        Active = value?.IsActive ?? false;
-        AccessProducts = value?.Access.Contains("Product") ?? false;
-        AccessStatistics = value?.Access.Contains("Statistic") ?? false;
-    }
-    
-    // Log ind (Use case 1)
-    [RelayCommand]
-    private Task LogIn() => Try(async () =>
-    {
-        if (await _apiClient.LogInAsync(Username, Password) != "Chef") throw new Exception("Kun adgang for admin");
-        LoggedIn = true;
-        await GetData();
-    });
-    
-    // Log ud (Use case 8)
-    [RelayCommand]
-    private void LogOut()
-    {
-        _apiClient.LogOut();
-        LoggedIn = false;
-        Password = "";
-    }
-    
-    // Liste over medarbjedere og statistik (Use case 9)
-    [RelayCommand]
-    private Task Get() => Try(GetData);
-
-    private async Task GetData()
-    {
-        Medarbejdere.Clear();
-        foreach (var m in await _apiClient.GetAsync<List<MedarbejderDto>>("Medarbejdere")) Medarbejdere.Add(m);
-        var Statistik = await _apiClient.GetAsync<StatSvar>("api/statistik");
-        Top.Clear();
-        foreach (var s in Statistik.TopMedarbejdere)  Top.Add($"{s.Name}: {s.ProductPosts}");
-        Categories.Clear();
-        foreach (var s in Statistik.Categories)  Categories.Add($"{s.Name}: {s.ProductPosts}");
-    }
-    
-    // Juster adgangen for medarbjedere (Use case 5 og 6)
-    [RelayCommand]
-    private Task Save() => Try(async () =>
-    {
-        if (Chosen is null) return;
-        List<string> access = [];
-        if (AccessProducts) access.Add("Product");
-        if (AccessStatistics) access.Add("Statistic");
-        await _apiClient.SendAsync(HttpMethod.Put, $"api/medarbjedere/{Chosen}",
-            new OpdaterMedarbejderRequest(Active, access));
-        await GetData();
-    });
-    
-    // Opret medarbjeder (Use case 4)
-    [RelayCommand]
-    private Task MakeEmployee() => Try(async () =>
-    {
-        await _apiClient.SendAsync(HttpMethod.Post, "api/medarbejdere",
-            new OpretMedarbejderRequest(NewUserName, NewPassword, NewRole));
-        await GetData();
-    });
-
-    private async Task Try(Func<Task> handling)
-    {
-        Message = "";
-        try {await  handling(); }
-        catch (Exception e)
-        {
-            Message = e.Message;
+    public ObservableCollection<YearlyStatisticsDto>            
+        StatistikAar { get; } = new();                              
+    public ObservableCollection<StatistikPunkt> StatistikPunkter{ get; } = new();                                           
+                                                              
+    [ObservableProperty]                                        
+    private YearlyStatisticsDto? _valgtAar;                     
+                                                              
+    [RelayCommand]                                              
+    public async Task LoadStatisticsAsync()                     
+    {                                                           
+        try                                                     
+        {                                                       
+            var stats = await _api.GetStatisticsAsync();        
+            StatistikAar.Clear();                               
+            foreach (var s in stats.OrderBy(s => s.Year))       
+                StatistikAar.Add(s);                            
+                                                              
+            ValgtAar = StatistikAar.LastOrDefault(); // nyeste som standard
+        }                                                       
+        catch (Exception ex)                                    
+        {                                                       
+            Status = $"Fejl ved hentning af statistik: {ex.Message}";
         }
     }
-    */
+
+    // Kaldes, når man skifter år i combobox 
+    partial void OnValgtAarChanged(YearlyStatisticsDto? value)
+    {
+        StatistikPunkter.Clear();
+        if (value is null) return;
+
+        var dansk = CultureInfo.GetCultureInfo("da-DK"); // Henter det danske kalender system. i dette tilfælde månederne.
+        
+        double max = 25; // Højest 25 som værdi på en måned
+
+        for (int i = 0; i < value.PostsPerMonth.Length; i++)
+        {
+            string maaned = dansk.DateTimeFormat.GetAbbreviatedMonthName(i + 1); // Henter måendernes navne
+            double hoejde = value.PostsPerMonth[i] / max * 100; //Regner søjle højde ud
+
+            StatistikPunkter.Add(new StatistikPunkt(maaned, hoejde));
+        }
+    }
 }

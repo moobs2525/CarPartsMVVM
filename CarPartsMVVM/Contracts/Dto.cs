@@ -12,13 +12,14 @@ public record MedarbejderDto(string Username, string Role, bool IsActive, List<s
 public record OpretMedarbejderRequest(string Username, string Password, string Role);
 public record OpdaterMedarbejderRequest(bool IsActive, List<string> Access);
 
+
+public record YearlyStatisticsDto(int Year, int[] PostsPerMonth);
+public record StatistikPunkt(string Navn, double Vaerdi);
+
+
 // DTO'er til MobilKlient
 public record OpretProduktRequest(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
 public record ProduktDto(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
-
-// DTO'er tilstatistik
-public record StatDto(string Name, int ProductPosts );
-public record StatSvar(List<StatDto> TopMedarbejdere, List<StatDto> Categories);
 
 // -------------------------------------------------------
 // DTO til modtagelse af opslag fra API'et.

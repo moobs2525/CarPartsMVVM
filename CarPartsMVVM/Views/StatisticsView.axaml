@@ -1,5 +1,78 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="CarPartsMVVM.Views.StatisticsView">
-    
+             xmlns:carPartsMvvm="clr-namespace:CarPartsMVVM"
+             xmlns:root="using:CarPartsMVVM"
+             x:Class="CarPartsMVVM.Views.StatisticsView"
+             xmlns:views="using:CarPartsMVVM.Views"
+             xmlns:vm="using:CarPartsMVVM.ViewModels"
+             x:DataType="vm:MainPageModel">
+
+        <Grid Margin="25"
+              RowDefinitions="Auto,Auto,*"
+              RowSpacing="15">
+
+        <!-- Overskrift -->
+        <TextBlock Grid.Row="0"
+                   Text="Statistik for antal oprettede produkter pr. måned"
+                   FontSize="14"
+                   FontWeight="Bold"/>
+        
+        <!-- Knapper til valg af årstal -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+
+                <!-- ComboBox til visning af årstal i en dropdown menu. -->
+                <ComboBox ItemsSource="{Binding StatistikAar}"                                         
+                          SelectedItem="{Binding ValgtAar}"                                            
+                          MaxDropDownHeight="100">                                                     
+                        <ComboBox.ItemTemplate>                                                            
+                                <DataTemplate x:DataType="root:YearlyStatisticsDto">                           
+                                        <TextBlock Text="{Binding Year}"/>                                         
+                                </DataTemplate>                                                                
+                        </ComboBox.ItemTemplate>                                                           
+                </ComboBox>
+
+        </StackPanel>
+
+
+        <!-- Chart lign-->
+        <ItemsControl Grid.Row="2" ItemsSource="{Binding StatistikPunkter}">
+
+                <!-- Læg søjlerne vandret ved siden af hinanden, lige brede -->
+                <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="root:StatistikPunkt">
+                                <!-- * = søjlen fylder højden, Auto = plads til navnet -->
+                                <Grid RowDefinitions="*,Auto" Margin="4,0">
+
+                                        <!-- Selve søjlen (lodret ProgressBar for nem skalering) -->
+                                        <ProgressBar Grid.Row="0"
+                                                     Orientation="Vertical"
+                                                     Minimum="0"
+                                                     Maximum="100"
+                                                     Value="{Binding Vaerdi}"
+                                                     Width="24"
+                                                     HorizontalAlignment="Center"
+                                                     Foreground="#3B82F6"/>
+
+                                        <!-- Navn på kategorien under søjlen -->
+                                        <TextBlock Grid.Row="1"
+                                                   Text="{Binding Navn}"
+                                                   HorizontalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,4,0,0"/>
+                                </Grid>
+                        </DataTemplate>
+                </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
+
+    </Grid>
 </UserControl>
