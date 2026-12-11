@@ -94,24 +94,18 @@
             <!-- NY KODE START -->
 
             <!-- Tilføj en ny medarbejder -->
-            <Button Content="Tilføj"
+            <Button Content="Opret"
                     Width="100"
                     Click="CreateEmployee_Click"
                     HorizontalContentAlignment="Center"/>
 
             <!-- Opdater en eksisterende medarbejder -->
-            <Button Content="Opdater"
+            <Button Content="Rediger"
                     Width="100"
                     Click="UpdateEmployee_Click"
                     HorizontalContentAlignment="Center"/>
 
-            <!-- Slet en eksisterende medarbejder -->
-            <Button Content="Slet"
-                    Width="100"
-                    Click="DeleteEmployee_Click"
-                    HorizontalContentAlignment="Center"/>
-
-            <!-- NY KODE SLUT -->
+         
 
         </StackPanel>
 

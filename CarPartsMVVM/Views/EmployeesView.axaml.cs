@@ -67,6 +67,7 @@ public partial class EmployeesView : UserControl
         object? sender, RoutedEventArgs e)
     {
         await OpenSelectedEmployeeWindowAsync();
+        
     }
 
 
