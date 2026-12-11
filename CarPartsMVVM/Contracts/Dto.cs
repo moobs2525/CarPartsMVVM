@@ -3,7 +3,7 @@ using System;
 
 namespace CarPartsMVVM;
 
-// DTO'er til Log in  
+// DTO'er til Log in 
 public record LoginRequest(string Username, string Password);
 public record LoginResponse(string Token, string Role);
 
@@ -17,9 +17,8 @@ public record OpretProduktRequest(string Stelnummer, string Brand, string Model,
 public record ProduktDto(string Stelnummer, string Brand, string Model, int Year, string UsedState, decimal Price);
 
 // DTO'er tilstatistik
-public record YearlyStatisticsDto(int Year, int[] PostsPerMonth);
-public record StatistikPunkt(string Navn, double Vaerdi);
-
+public record StatDto(string Name, int ProductPosts );
+public record StatSvar(List<StatDto> TopMedarbejdere, List<StatDto> Categories);
 
 // -------------------------------------------------------
 // DTO til modtagelse af opslag fra API'et.

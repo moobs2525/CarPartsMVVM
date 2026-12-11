@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="CarPartsMVVM.Views.CreateEmployeeWindow"
         x:CompileBindings="False"
-        Title="Opret medarbejder"
+        Title="Administrer medarbejder"
         Width="450"
         Height="650"
         CanResize="False"
@@ -15,7 +15,7 @@
                 Background="#1565C0"
                 Padding="20">
 
-            <TextBlock Text="Opret medarbejder"
+            <TextBlock Text="Administrer medarbejder"
                        Foreground="White"
                        FontSize="24"
                        FontWeight="Bold"/>
@@ -48,8 +48,7 @@
                 <TextBlock Text="Adgangskode"/>
 
                 <TextBox Text="{Binding EmployeePassword, Mode=TwoWay}"
-                         PasswordChar="*"
-                         Watermark="Indtast adgangskode"/>
+                        Watermark="Indtast adgangskode"/>
 
 
                 <!-- Medarbejderens adresse -->
@@ -96,20 +95,40 @@
         <!-- Knapper nederst i vinduet -->
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
-                    HorizontalAlignment="Right"
-                    Margin="25"
+                    HorizontalAlignment="Center"
+                    Margin="15"
                     Spacing="10">
 
-            <!-- Lukker vinduet uden at oprette medarbejderen. -->
+            <!-- Lukker vinduet uden ændringer. -->
             <Button Content="Annuller"
-                    Width="100"
+                    Width="90"
                     Click="Cancel_Click"
                     HorizontalContentAlignment="Center"/>
 
-            <!-- Kalder CreateEmployeeCommand i ViewModel. -->
+            <!-- Opretter en ny medarbejder. -->
+            <!-- Er kun aktiv ved oprettelse. -->
             <Button Content="Opret"
-                    Width="100"
+                    Width="90"
                     Command="{Binding CreateEmployeeCommand}"
+                    IsEnabled="{Binding IsCreatingEmployee}"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Opdaterer en eksisterende medarbejder. -->
+            <!-- Er kun aktiv, når en medarbejder administreres. -->
+            <Button Content="Opdater"
+                    Width="90"
+                    Command="{Binding UpdateEmployeeCommand}"
+                    IsEnabled="{Binding IsEditingEmployee}"
+                    HorizontalContentAlignment="Center"/>
+
+            <!-- Sletter en eksisterende medarbejder. -->
+            <!-- Er kun aktiv, når en medarbejder administreres. -->
+            <Button Content="Slet"
+                    Width="90"
+                    Command="{Binding DeleteEmployeeCommand}"
+                    IsEnabled="{Binding IsEditingEmployee}"
+                    Background="#C62828"
+                    Foreground="White"
                     HorizontalContentAlignment="Center"/>
 
         </StackPanel>
