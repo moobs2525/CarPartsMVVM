@@ -4,10 +4,14 @@ using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Net;
+using CarPartsMVVM.Contracts.Auth;
+using CarPartsMVVM.Contracts.Products;
+using CarPartsMVVM.Contracts.Employess;
+using CarPartsMVVM.Contracts.Statistics;
 
 namespace CarPartsMVVM.Models;
 
-public class ApiClient(string url)
+public class ApiClient(string url) : IApiClient
 {
     // HttpClient anvendes til kommunikation med vores API.
     private readonly HttpClient _http = new(new HttpClientHandler

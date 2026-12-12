@@ -5,74 +5,75 @@
              x:Class="CarPartsMVVM.Views.StatisticsView"
              xmlns:views="using:CarPartsMVVM.Views"
              xmlns:vm="using:CarPartsMVVM.ViewModels"
-             x:DataType="vm:MainPageModel">
+             x:DataType="vm:MainPageModel"
+			 xmlns:stats="using:CarPartsMVVM.Contracts.Statistics">
 
-        <Grid Margin="25"
-              RowDefinitions="Auto,Auto,*"
-              RowSpacing="15">
+	<Grid Margin="25"
+		  RowDefinitions="Auto,Auto,*"
+		  RowSpacing="15">
 
-        <!-- Overskrift -->
-        <TextBlock Grid.Row="0"
+		<!-- Overskrift -->
+		<TextBlock Grid.Row="0"
                    Text="Statistik for antal oprettede produkter pr. måned"
                    FontSize="14"
                    FontWeight="Bold"/>
-        
-        <!-- Knapper til valg af årstal -->
-        <StackPanel Grid.Row="1"
+
+		<!-- Knapper til valg af årstal -->
+		<StackPanel Grid.Row="1"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="10">
 
-                <!-- ComboBox til visning af årstal i en dropdown menu. -->
-                <ComboBox ItemsSource="{Binding StatistikAar}"                                         
-                          SelectedItem="{Binding ValgtAar}"                                            
-                          MaxDropDownHeight="100">                                                     
-                        <ComboBox.ItemTemplate>                                                            
-                                <DataTemplate x:DataType="root:YearlyStatisticsDto">                           
-                                        <TextBlock Text="{Binding Year}"/>                                         
-                                </DataTemplate>                                                                
-                        </ComboBox.ItemTemplate>                                                           
-                </ComboBox>
+			<!-- ComboBox til visning af årstal i en dropdown menu. -->
+			<ComboBox ItemsSource="{Binding StatisticsYears}"
+					  SelectedItem="{Binding SelectedYear}"
+					  MaxDropDownHeight="100">
+				<ComboBox.ItemTemplate>
+					<DataTemplate x:DataType="stats:YearlyStatisticsDto">
+						<TextBlock Text="{Binding Year}"/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
 
-        </StackPanel>
+		</StackPanel>
 
 
-        <!-- Chart lign-->
-        <ItemsControl Grid.Row="2" ItemsSource="{Binding StatistikPunkter}">
+		<!-- Chart lign-->
+		<ItemsControl Grid.Row="2" ItemsSource="{Binding StatisticsPoints}">
 
-                <!-- Læg søjlerne vandret ved siden af hinanden, lige brede -->
-                <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                                <UniformGrid Rows="1"/>
-                        </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
+			<!-- Læg søjlerne vandret ved siden af hinanden, lige brede -->
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<UniformGrid Rows="1"/>
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
 
-                <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="root:StatistikPunkt">
-                                <!-- * = søjlen fylder højden, Auto = plads til navnet -->
-                                <Grid RowDefinitions="*,Auto" Margin="4,0">
+			<ItemsControl.ItemTemplate>
+				<DataTemplate x:DataType="stats:StatisticsPoint">
+					<!-- * = søjlen fylder højden, Auto = plads til navnet -->
+					<Grid RowDefinitions="*,Auto" Margin="4,0">
 
-                                        <!-- Selve søjlen (lodret ProgressBar for nem skalering) -->
-                                        <ProgressBar Grid.Row="0"
-                                                     Orientation="Vertical"
-                                                     Minimum="0"
-                                                     Maximum="100"
-                                                     Value="{Binding Vaerdi}"
-                                                     Width="24"
-                                                     HorizontalAlignment="Center"
-                                                     Foreground="#3B82F6"/>
+						<!-- Selve søjlen (lodret ProgressBar for nem skalering) -->
+						<ProgressBar Grid.Row="0"
+									 Orientation="Vertical"
+									 Minimum="0"
+									 Maximum="100"
+									 Value="{Binding Vaerdi}"
+									 Width="24"
+									 HorizontalAlignment="Center"
+									 Foreground="#3B82F6"/>
 
-                                        <!-- Navn på kategorien under søjlen -->
-                                        <TextBlock Grid.Row="1"
-                                                   Text="{Binding Navn}"
-                                                   HorizontalAlignment="Center"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   Margin="0,4,0,0"/>
-                                </Grid>
-                        </DataTemplate>
-                </ItemsControl.ItemTemplate>
-        </ItemsControl>
-        
+						<!-- Navn på kategorien under søjlen -->
+						<TextBlock Grid.Row="1"
+								   Text="{Binding Navn}"
+								   HorizontalAlignment="Center"
+								   TextTrimming="CharacterEllipsis"
+								   Margin="0,4,0,0"/>
+					</Grid>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
 
-    </Grid>
+
+	</Grid>
 </UserControl>

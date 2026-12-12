@@ -22,24 +22,14 @@ public partial class MainPage : UserControl
 
         try
         {
-            // Sender en logout-request til API'et.
-            // API'et fjerner vores authentication-cookie.
             await App.Api.LogoutAsync();
 
-            // Finder det vindue, som MainPage befinder sig i.
             var currentWindow = TopLevel.GetTopLevel(this) as Window;
 
-            // Opretter et nyt loginvindue med en ny ViewModel.
-            // Dette sikrer, at tidligere data ikke genbruges.
-            var loginWindow = new Login
-            {
-                DataContext = new MainPageModel()
-            };
-
-            // Viser det nye loginvindue.
+            // New login window with a fresh LoginViewModel, so no old data is reused.
+            var loginWindow = App.CreateLoginWindow();
             loginWindow.Show();
 
-            // Lukker det tidligere vindue.
             currentWindow?.Close();
         }
         catch (Exception ex)

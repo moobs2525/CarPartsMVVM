@@ -1,61 +1,50 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             WindowState="Maximized"
-             x:Class="CarPartsMVVM.Views.Login">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CarPartsMVVM.ViewModels"
+        x:DataType="vm:LoginViewModel"
+        WindowState="Maximized"
+        x:Class="CarPartsMVVM.Views.Login">
 
-    <StackPanel Margin="25"
+	<StackPanel Margin="25"
                 Spacing="15"
                 MaxWidth="600"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center">
 
-        <!-- Overskrift/Logo --> 
-        <TextBlock Text="CarParts"
+		<!-- Overskrift/Logo -->
+		<TextBlock Text="CarParts"
                    FontSize="50"
                    FontWeight="Bold"
                    HorizontalAlignment="Center"/>
-        
-        <!-- Overskrift -->
-        <TextBlock Text="Admin Log in"
+
+		<TextBlock Text="Admin Log in"
                    FontSize="20"
                    FontWeight="Bold"
                    HorizontalAlignment="Center"/>
-        
 
-        <!-- Brugernavn  -->
-        <TextBlock Text="Brugernavn"/>
+		<!-- Brugernavn -->
+		<TextBlock Text="Brugernavn"/>
+		<TextBox Text="{Binding Username}"
+                 PlaceholderText="Indtast brugernavn"/>
 
-        <TextBox Text=""
-                 PlaceholderText="Indtast brugernavn"
-                 x:Name="Username"/>
-
-        <!-- Adgangskode -->
-        <TextBlock Text="Adgangskode"/>
-
-        <TextBox Text=""
+		<!-- Adgangskode -->
+		<TextBlock Text="Adgangskode"/>
+		<TextBox Text="{Binding Password}"
                  PasswordChar="*"
-                 PlaceholderText="Indtast adgangskode"
-                 x:Name="Password"/>
+                 PlaceholderText="Indtast adgangskode"/>
 
-        <!-- Status -->
-        <TextBlock Text=""
+		<!-- Status -->
+		<TextBlock Text="{Binding Status}"
                    FontSize="16"
                    TextWrapping="Wrap"
-                   HorizontalAlignment="Center"
-                   x:Name="StatusText"/>
-        
-        <!-- Connect-knap -->
-        <Button Content="Log in"
+                   HorizontalAlignment="Center"/>
+
+		<!-- Log in-knap -->
+		<Button Content="Log in"
+                Command="{Binding LoginCommand}"
                 HorizontalContentAlignment="Center"
                 Width="150"
-                HorizontalAlignment="Center"
-                x:Name="LoginButton"
-                Click="LoginButton_OnClick"/>
+                HorizontalAlignment="Center"/>
 
-        
-
-    </StackPanel>
-
+	</StackPanel>
 </Window>

@@ -15,8 +15,7 @@ public partial class App : Application
     // HTTPS anvendes, da vores authentication-cookie
     // kræver en sikker forbindelse.
     public static ApiClient Api { get; } = new("https://localhost:7525");
-    
-    
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -26,12 +25,26 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new Login
-            {
-                DataContext = new MainPageModel(),
-            };
+            desktop.MainWindow = CreateLoginWindow();
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    public static Window CreateLoginWindow()
+    {
+        var loginVm = new LoginViewModel(Api);
+        var window = new Login { DataContext = loginVm };
+
+        loginVm.LoginSucceeded += async () =>
+        {
+            var mainVm = new MainPageModel(Api);
+            window.Content = new MainPage { DataContext = mainVm };
+
+            await mainVm.LoadPostsAsync();
+            await mainVm.LoadEmployeesAsync();
+        };
+
+        return window;
     }
 }

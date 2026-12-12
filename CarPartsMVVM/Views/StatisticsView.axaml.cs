@@ -19,7 +19,7 @@ public partial class StatisticsView : UserControl
     protected override async void OnLoaded(RoutedEventArgs e)   
     {                                                           
         base.OnLoaded(e);                                       
-        if (DataContext is MainPageModel vm && vm.StatistikAar.Count == 0)                                 
+        if (DataContext is MainPageModel vm && vm.StatisticsYears.Count == 0)                                 
             await vm.LoadStatisticsCommand.ExecuteAsync(null);  
     }
 }
