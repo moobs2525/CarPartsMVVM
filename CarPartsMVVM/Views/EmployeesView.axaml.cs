@@ -50,6 +50,7 @@ public partial class EmployeesView : UserControl
         {
             // Åbner vinduet som en dialog.
             // Hovedvinduet kan ikke anvendes, før dialogen lukkes.
+            
             await createWindow.ShowDialog(parentWindow);
         }
         finally

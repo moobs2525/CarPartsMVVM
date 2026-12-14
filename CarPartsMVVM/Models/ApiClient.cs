@@ -33,7 +33,7 @@ public class ApiClient(string url) : IApiClient
 
     public async Task<string> CreateTestPostAsync()
     {
-        var response = await _http.PostAsync("/testPost", null);
+        var response = await _http.PostAsync("/getPost", null);
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadAsStringAsync();
@@ -48,7 +48,7 @@ public class ApiClient(string url) : IApiClient
     {
         // Sender brugernavn og adgangskode som JSON.
         var response = await _http.PostAsJsonAsync(
-            "/Login", new LoginRequest(username, password));
+            "/login", new LoginRequest(username, password));
 
         // Kaster en exception, hvis login mislykkes.
         response.EnsureSuccessStatusCode();
@@ -81,13 +81,12 @@ public class ApiClient(string url) : IApiClient
         response.EnsureSuccessStatusCode();
     }
 
-    //-----------------ny del----------------------
-
+    
     // Henter alle opslag fra MongoDB gennem API'et.
     public async Task<List<PostDto>> GetPostsAsync()
     {
         // Sender en HTTP GET-request til API'et.
-        var response = await _http.GetAsync("/testGet");
+        var response = await _http.GetAsync("/getPost");
 
         // Kontrollerer, om API'et returnerer en successtatus.
         response.EnsureSuccessStatusCode();
@@ -232,7 +231,7 @@ public class ApiClient(string url) : IApiClient
         GetStatisticsAsync()                                    
     {                                                       
         var response = await                                
-            _http.GetAsync("/testGetStats");                        
+            _http.GetAsync("/getStatistics");                        
         response.EnsureSuccessStatusCode();                 
         return await response.Content.ReadFromJsonAsync<List
                    <YearlyStatisticsDto>>()                                

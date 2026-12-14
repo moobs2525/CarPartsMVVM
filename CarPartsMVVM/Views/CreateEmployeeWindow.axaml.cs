@@ -8,11 +8,10 @@ public partial class CreateEmployeeWindow : Window
 {
     public CreateEmployeeWindow()
     {
-        InitializeComponent();
+       InitializeComponent();
     }
 
-
-    //--------------------------------------------------------
+    
 
     // Kaldes, når administratoren trykker på Annuller.
     private void Cancel_Click(object? sender, RoutedEventArgs e)

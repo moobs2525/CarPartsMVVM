@@ -97,19 +97,15 @@ public partial class MainPageModel : ObservableObject
         try
         {
             EmployeeStatus = "Henter medarbejdere...";
-
             // Henter medarbejdere gennem ApiClient.
             var employees = await _api.GetEmployeesAsync();
-
             // Fjerner tidligere data, så vi undgår dubletter.
             Employees.Clear();
-
             // Tilføjer hver medarbejder til vores ObservableCollection.
             foreach (var employee in employees)
             {
                 Employees.Add(employee);
             }
-
             // Viser antallet af hentede medarbejdere.
             EmployeeStatus = $"{Employees.Count} medarbejdere hentet.";
         }
