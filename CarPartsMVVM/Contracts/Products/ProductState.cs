@@ -4,6 +4,7 @@ using System.Text;
 
 namespace CarPartsMVVM.Contracts.Products
 {
+    // Defines the available product condition states.
     public enum ProductState
     {
         Fejlfri = 0,

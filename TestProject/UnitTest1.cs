@@ -2,10 +2,10 @@
 
 namespace CarPartsMVVM.UnitTests;
 
-
+// Contains unit tests for employee access and statistics.
 public class Tests
 {
-    // Tjek rollen passer med adgang
+    // Verifies that the first employee has standard access.
     [Test]
     public void TestRoleHasAccess()
     {
@@ -21,7 +21,7 @@ public class Tests
     }
     
     
-    // Test statistik - Vises alt data fra et år i statitstikken?
+    // Verifies that the statistics contain 12 entries for one year.
     [Test]
     public void ShowAllMonthsInOneYear()
     {
@@ -35,6 +35,4 @@ public class Tests
         // Assert
         Assert.That(res2.Count, Is.EqualTo(12));
     }
-    
-    
 }

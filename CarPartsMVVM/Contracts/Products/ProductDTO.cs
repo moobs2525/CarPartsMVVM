@@ -4,6 +4,7 @@ using System.Text;
 
 namespace CarPartsMVVM.Contracts.Products
 {
+    // Represents product data transferred between the API and the client.
     public class ProductDto
     {
         public string? _VinNumber { get; set; }

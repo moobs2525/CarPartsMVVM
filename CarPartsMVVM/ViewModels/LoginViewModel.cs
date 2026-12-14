@@ -9,29 +9,30 @@ using System.Threading.Tasks;
 
 namespace CarPartsMVVM.ViewModels;
 
+// Handles login, authentication and administrator authorization.
 public partial class LoginViewModel : ObservableObject
 {
     private readonly IApiClient _api;
 
+    // Receives the API client through dependency injection.
     public LoginViewModel(IApiClient api)
     {
         _api = api;
     }
 
-    // Bound to the two TextBoxes and the status text in the View.
+    // Observable properties used for data binding in the login view.
     [ObservableProperty] private string _username = "";
     [ObservableProperty] private string _password = "";
     [ObservableProperty] private string _status = "";
 
-    // Raised when an admin has logged in successfully.
-    // Whoever owns navigation (App now, ShellViewModel in Step 3) listens to this.
+    // Notifies the application when an administrator successfully logs in.
     public event Action? LoginSucceeded;
 
-    // An async RelayCommand is automatically disabled while it runs,
-    // so we no longer need LoginButton.IsEnabled = false/true.
+    // Handles the login process and prevents concurrent command execution.
     [RelayCommand]
     private async Task LoginAsync()
     {
+        // Validates the required login fields.
         if (string.IsNullOrWhiteSpace(Username) ||
             string.IsNullOrWhiteSpace(Password))
         {
@@ -43,12 +44,13 @@ public partial class LoginViewModel : ObservableObject
         {
             Status = "Logger ind...";
 
-            // Sends credentials; the HttpClient receives the auth cookie.
+            // Sends credentials to the API and receives the authentication cookie.
             await _api.SendUsernameAsync(Username, Password);
 
-            // Checks admin rights through the API's admin policy.
+            // Checks administrator authorization through the API.
             bool isAdmin = await _api.CheckAdminAsync();
 
+            // Denies access and logs out users without administrator rights.
             if (!isAdmin)
             {
                 await _api.LogoutAsync();
@@ -56,19 +58,21 @@ public partial class LoginViewModel : ObservableObject
                 return;
             }
 
-            // Clear the password and tell the outside world we're done.
+            // Clears login data and raises the successful login event.
             Password = "";
             Status = "";
             LoginSucceeded?.Invoke();
         }
         catch (HttpRequestException ex)
         {
+            // Handles invalid credentials and API communication errors.
             Status = ex.StatusCode == HttpStatusCode.Unauthorized
                 ? "Forkert brugernavn eller adgangskode."
                 : $"Fejl ved kommunikation med API: {ex.Message}";
         }
         catch (Exception ex)
         {
+            // Handles unexpected errors.
             Status = $"Fejl: {ex.Message}";
         }
     }

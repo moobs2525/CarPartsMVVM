@@ -4,17 +4,17 @@
              xmlns:local="using:CarPartsMVVM"
              RequestedThemeVariant="Light">
 
+    <!-- Registers the ViewLocator for resolving Views from ViewModels. -->
     <Application.DataTemplates>
         <local:ViewLocator />
     </Application.DataTemplates>
 
     <Application.Styles>
 
-        <!-- Standardtema til vores Avalonia-applikation  -->
+        <!-- Defines the default Fluent theme for the application. -->
         <FluentTheme />
 
-        <!-- Tilføjer FluentTheme til vores DataGrid-tabeller.
-             Dette bruges til visning af produkter og medarbejdere. -->
+        <!-- Includes Fluent styling for the product and employee DataGrids. -->
         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
 
     </Application.Styles>

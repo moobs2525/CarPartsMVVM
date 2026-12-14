@@ -4,6 +4,7 @@ using System.Text;
 
 namespace CarPartsMVVM.Contracts.Employess
 {
+    // Represents employee address data transferred between the API and the client.
     public class AddressDto
     {
         public string? _Street { get; set; }

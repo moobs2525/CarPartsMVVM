@@ -5,44 +5,46 @@ using CarPartsMVVM.ViewModels;
 
 namespace CarPartsMVVM.Views;
 
+// Handles initialization and logout functionality for the main page.
 public partial class MainPage : UserControl
 {
-    //main
+    // Initializes the view and its XAML components.
     public MainPage()
     {
         InitializeComponent();
     }
 
-    // Kaldes, når administratoren trykker på Log ud.
+    // Handles the administrator's logout process.
     private async void LogoutButton_OnClick(
         object? sender, RoutedEventArgs e)
     {
-        // Forhindrer flere klik, mens logout udføres.
+        // Prevents multiple clicks during the logout process.
         LogoutButton.IsEnabled = false;
 
         try
         {
+            // Sends a logout request to the API.
             await App.Api.LogoutAsync();
 
             var currentWindow = TopLevel.GetTopLevel(this) as Window;
 
-            // New login window with a fresh LoginViewModel, so no old data is reused.
+            // Creates a new login window with a fresh LoginViewModel.
             var loginWindow = App.CreateLoginWindow();
             loginWindow.Show();
 
+            // Closes the current administration window.
             currentWindow?.Close();
         }
         catch (Exception ex)
         {
-            // Udskriver en fejl, hvis logout mislykkes.
+            // Logs the error and informs the administrator if logout fails.
             Console.WriteLine($"Fejl ved logout: {ex.Message}");
 
-            // Informerer administratoren om fejlen.
             LogoutButton.Content = "Log ud mislykkedes";
         }
         finally
         {
-            // Aktiverer knappen igen.
+            // Re-enables the logout button.
             LogoutButton.IsEnabled = true;
         }
     }

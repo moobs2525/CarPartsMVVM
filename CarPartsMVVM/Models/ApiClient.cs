@@ -11,26 +11,22 @@ using CarPartsMVVM.Contracts.Statistics;
 
 namespace CarPartsMVVM.Models;
 
+// Implements communication with the CarParts API through HTTP requests.
 public class ApiClient(string url) : IApiClient
 {
-    // HttpClient anvendes til kommunikation med vores API.
+    // Configures HttpClient with cookie authentication and manual redirect handling.
     private readonly HttpClient _http = new(new HttpClientHandler
     {
-        // Gemmer cookies, som modtages fra API'et.
         CookieContainer = new CookieContainer(),
-
-        // Sørger for, at cookies automatisk sendes
-        // med efterfølgende requests til API'et.
         UseCookies = true,
-
-        // Forhindrer automatisk viderestilling,
-        // så vi kan kontrollere API'ets HTTP-statuskoder.
         AllowAutoRedirect = false
     })
     {
         BaseAddress = new Uri(url)
     };
+    
 
+    // Sends a test POST request to the API.
     public async Task<string> CreateTestPostAsync()
     {
         var response = await _http.PostAsync("/getPost", null);
@@ -40,91 +36,72 @@ public class ApiClient(string url) : IApiClient
     }
 
 
-    // Sender medarbejderens loginoplysninger til API'et.
-    // Ved korrekt login modtager vores HttpClient
-    // en authentication-cookie.
+    // ---------------- Authentication and authorization ----------------
+    // Sends login credentials and receives the authentication cookie.
     public async Task<string> SendUsernameAsync(
         string username, string password)
     {
-        // Sender brugernavn og adgangskode som JSON.
         var response = await _http.PostAsJsonAsync(
             "/login", new LoginRequest(username, password));
 
-        // Kaster en exception, hvis login mislykkes.
         response.EnsureSuccessStatusCode();
 
-        // Returnerer API'ets svar.
         return await response.Content.ReadAsStringAsync();
     }
-    
-    // Kontrollerer, om den medarbejder, der er logget ind,
-    // har administratorrettigheder.
+
+
+    // Checks administrator authorization using the authentication cookie.
     public async Task<bool> CheckAdminAsync()
     {
-        // Sender en GET-request til API'et.
-        // Authentication-cookien medsendes automatisk.
         var response = await _http.GetAsync("/checkAdmin");
-        
-        // Returnerer true, hvis API'et godkender
-        // medarbejderens administratorrettigheder.
+
         return response.StatusCode == HttpStatusCode.OK;
     }
-    
-    // Logger medarbejderen ud gennem API'et.
+
+
+    // Logs out the employee through the API.
     public async Task LogoutAsync()
     {
-        // API'et afslutter brugerens authentication-session
-        // ved at fjerne authentication-cookien hos klienten.
         var response = await _http.GetAsync("/logout");
 
-        // Kontrollerer, om logout lykkedes.
         response.EnsureSuccessStatusCode();
     }
 
-    
-    // Henter alle opslag fra MongoDB gennem API'et.
+
+
+    // Retrieves product posts from the API.
     public async Task<List<PostDto>> GetPostsAsync()
     {
-        // Sender en HTTP GET-request til API'et.
         var response = await _http.GetAsync("/getPost");
 
-        // Kontrollerer, om API'et returnerer en successtatus.
         response.EnsureSuccessStatusCode();
 
-        // Konverterer det modtagne JSON til en liste af PostDto.
+        // Deserializes the JSON response into a list of PostDto objects.
         var posts = await response.Content
             .ReadFromJsonAsync<List<PostDto>>();
 
-        // Returnerer opslagene.
-        // Hvis API'et returnerer null, returneres en tom liste.
         return posts ?? new List<PostDto>();
     }
 
+    
 
-    //----------------------------------------------------- nyt her under ------
-
-    // Henter alle medarbejdere fra API'et.
+    // Retrieves employees from the API.
     public async Task<List<EmployeeReadDto>> GetEmployeesAsync()
     {
-        // Sender en HTTP GET-request til vores endpoint.
         var response = await _http.GetAsync("/getEmployees");
 
-        // Kaster en exception, hvis API'et returnerer en fejl.
         response.EnsureSuccessStatusCode();
 
-        // Deserialiserer JSON-svaret til en liste af medarbejdere.
+        // Deserializes the JSON response into a list of employee DTOs.
         var employees = await response.Content
             .ReadFromJsonAsync<List<EmployeeReadDto>>();
 
-        // Returnerer en tom liste, hvis svaret er null.
         return employees ?? new List<EmployeeReadDto>();
     }
 
+    
 
-    //------------------------ny kode------------------------
-
-
-    // Opretter en ny medarbejder gennem API'et.
+    // Creates a new employee through an HTTP POST request.
     public async Task<string> CreateEmployeeAsync(
         string name,
         int role,
@@ -134,8 +111,7 @@ public class ApiClient(string url) : IApiClient
         string city,
         string postalCode)
     {
-        // Opretter et objekt med medarbejderens oplysninger.
-        // Strukturen matcher EmployeeDTO i vores API.
+        // Creates an object matching the API's EmployeeDTO structure.
         var employee = new
         {
             _Name = name,
@@ -155,36 +131,29 @@ public class ApiClient(string url) : IApiClient
             }
         };
 
-        // Sender medarbejderens oplysninger som JSON
-        // gennem en HTTP POST-request.
-        var response = await _http.PostAsJsonAsync("/createEmployee", employee);;
+        // Sends the employee data as JSON.
+        var response = await _http.PostAsJsonAsync("/createEmployee", employee);
 
-        // Kontrollerer, om medarbejderen er blevet oprettet.
         response.EnsureSuccessStatusCode();
 
-        // Returnerer API'ets svar.
         return await response.Content.ReadAsStringAsync();
     }
     
-    //---------------- Slet medarbejder ----------------
 
-// Sletter en eksisterende medarbejder gennem API'et.
+    // Deletes an existing employee through an HTTP DELETE request.
     public async Task<string> DeleteEmployeeAsync(string id)
     {
-        // Sender en HTTP DELETE-request til API'et.
-        // Medarbejderens ID medsendes i URL'en.
+        // Includes the employee ID in the request URL.
         var response = await _http.DeleteAsync(
             $"/deleteEmployee/{Uri.EscapeDataString(id)}");
 
-        // Kontrollerer, om medarbejderen blev slettet.
         response.EnsureSuccessStatusCode();
 
-        // Returnerer API'ets svar.
         return await response.Content.ReadAsStringAsync();
     }
-    //---------------- Opdater medarbejder ----------------
+    
 
-// Opdaterer en eksisterende medarbejder gennem API'et.
+    // Updates an existing employee through an HTTP PUT request.
     public async Task<string> UpdateEmployeeAsync(
         string id,
         string name,
@@ -195,8 +164,7 @@ public class ApiClient(string url) : IApiClient
         string city,
         string postalCode)
     {
-        // Opretter et objekt med medarbejderens oplysninger.
-        // Strukturen matcher UpdateEmployeeDTO i vores API.
+        // Creates an object matching the API's UpdateEmployeeDTO structure.
         var employee = new
         {
             _Name = name,
@@ -212,29 +180,28 @@ public class ApiClient(string url) : IApiClient
             }
         };
 
-        // Sender medarbejderens oplysninger som JSON
-        // gennem en HTTP PUT-request.
-        // Medarbejderens ID medsendes i URL'en.
+        // Sends the updated employee data as JSON with the employee ID in the URL.
         var response = await _http.PutAsJsonAsync(
             $"/updateEmployee/{Uri.EscapeDataString(id)}",
             employee);
 
-        // Kontrollerer, om medarbejderen er blevet opdateret.
         response.EnsureSuccessStatusCode();
 
-        // Returnerer API'ets svar.
         return await response.Content.ReadAsStringAsync();
     }
     
-    // Hent statistik fra MongoDB
-    public async Task<List<YearlyStatisticsDto>>            
-        GetStatisticsAsync()                                    
-    {                                                       
-        var response = await                                
-            _http.GetAsync("/getStatistics");                        
-        response.EnsureSuccessStatusCode();                 
+
+    // Retrieves and deserializes yearly statistics from the API.
+    public async Task<List<YearlyStatisticsDto>>
+        GetStatisticsAsync()
+    {
+        var response = await
+            _http.GetAsync("/getStatistics");
+
+        response.EnsureSuccessStatusCode();
+
         return await response.Content.ReadFromJsonAsync<List
-                   <YearlyStatisticsDto>>()                                
-               ?? new List<YearlyStatisticsDto>();          
-    } 
+                   <YearlyStatisticsDto>>()
+               ?? new List<YearlyStatisticsDto>();
+    }
 }

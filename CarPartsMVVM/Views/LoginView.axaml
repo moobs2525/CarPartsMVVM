@@ -5,46 +5,48 @@
         WindowState="Maximized"
         x:Class="CarPartsMVVM.Views.Login">
 
-	<StackPanel Margin="25"
+    <!-- Defines the centered login form layout. -->
+    <StackPanel Margin="25"
                 Spacing="15"
                 MaxWidth="600"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center">
 
-		<!-- Overskrift/Logo -->
-		<TextBlock Text="CarParts"
+        <!-- Application title and login heading. -->
+        <TextBlock Text="CarParts"
                    FontSize="50"
                    FontWeight="Bold"
                    HorizontalAlignment="Center"/>
 
-		<TextBlock Text="Admin Log in"
+        <TextBlock Text="Admin Log in"
                    FontSize="20"
                    FontWeight="Bold"
                    HorizontalAlignment="Center"/>
 
-		<!-- Brugernavn -->
-		<TextBlock Text="Brugernavn"/>
-		<TextBox Text="{Binding Username}"
+        <!-- Username input bound to the ViewModel. -->
+        <TextBlock Text="Brugernavn"/>
+        <TextBox Text="{Binding Username}"
                  PlaceholderText="Indtast brugernavn"/>
 
-		<!-- Adgangskode -->
-		<TextBlock Text="Adgangskode"/>
-		<TextBox Text="{Binding Password}"
+        <!-- Password input with hidden characters. -->
+        <TextBlock Text="Adgangskode"/>
+        <TextBox Text="{Binding Password}"
                  PasswordChar="*"
                  PlaceholderText="Indtast adgangskode"/>
 
-		<!-- Status -->
-		<TextBlock Text="{Binding Status}"
+        <!-- Displays the login status from the ViewModel. -->
+        <TextBlock Text="{Binding Status}"
                    FontSize="16"
                    TextWrapping="Wrap"
                    HorizontalAlignment="Center"/>
 
-		<!-- Log in-knap -->
-		<Button Content="Log in"
+        <!-- Login button bound to the ViewModel's LoginCommand. -->
+        <Button Content="Log in"
                 Command="{Binding LoginCommand}"
                 HorizontalContentAlignment="Center"
                 Width="150"
                 HorizontalAlignment="Center"/>
 
-	</StackPanel>
+    </StackPanel>
+
 </Window>

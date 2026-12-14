@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 
 namespace CarPartsMVVM.Views;
 
+// Handles employee administration and dialog navigation.
 public partial class EmployeesView : UserControl
 {
     
@@ -14,94 +15,82 @@ public partial class EmployeesView : UserControl
     }
 
 
-    //------------------------ny kode ------------------------
-
-
-// Kaldes, når administratoren trykker på Tilføj.
+    // Opens the dialog for creating a new employee.
     private async void CreateEmployee_Click(
         object? sender, RoutedEventArgs e)
     {
-        // Kontrollerer, at vores DataContext er MainPageModel.
+        // Validates the DataContext and parent window.
         if (DataContext is not MainPageModel viewModel)
         {
             return;
         }
 
-        // Finder hovedvinduet, som EmployeesView befinder sig i.
         if (TopLevel.GetTopLevel(this) is not Window parentWindow)
         {
             return;
         }
 
-        // Nulstiller indtastningsfelterne, inden vinduet åbnes.
+        // Resets employee fields and status before opening the dialog.
         viewModel.ClearEmployeeFields();
 
-        // Nulstiller statusbeskeden.
         viewModel.EmployeeStatus = "";
 
-        // Opretter vores nye vindue.
+        // Creates the dialog using the existing ViewModel.
         var createWindow = new CreateEmployeeWindow
         {
-            // Genbruger den eksisterende ViewModel.
             DataContext = viewModel
         };
 
         try
         {
-            // Åbner vinduet som en dialog.
-            // Hovedvinduet kan ikke anvendes, før dialogen lukkes.
-            
+            // Opens the window as a modal dialog.
             await createWindow.ShowDialog(parentWindow);
         }
         finally
         {
-            // Fjerner indtastede oplysninger, når dialogen lukkes.
+            // Clears employee fields when the dialog closes.
             viewModel.ClearEmployeeFields();
         }
     }
 
-    //------------------------------------------------
 
-
-// Kaldes, når administratoren trykker på Opdater.
+    // Handles the update employee action.
     private async void UpdateEmployee_Click(
         object? sender, RoutedEventArgs e)
     {
         await OpenSelectedEmployeeWindowAsync();
-        
     }
 
 
-// Kaldes, når administratoren trykker på Slet.
+    // Handles the delete employee action.
     private async void DeleteEmployee_Click(
         object? sender, RoutedEventArgs e)
     {
         await OpenSelectedEmployeeWindowAsync();
     }
-    // Åbner administrationsvinduet med oplysninger
-// fra den valgte medarbejder i DataGrid.
+
+
+    // Opens the administration dialog for the selected employee.
     private async Task OpenSelectedEmployeeWindowAsync()
     {
-        // Kontrollerer, at vores DataContext er MainPageModel.
+        // Validates the DataContext and parent window.
         if (DataContext is not MainPageModel viewModel)
         {
             return;
         }
 
-        // Finder hovedvinduet, som EmployeesView befinder sig i.
         if (TopLevel.GetTopLevel(this) is not Window parentWindow)
         {
             return;
         }
 
-        // Overfører oplysninger fra den valgte medarbejder.
-        // Hvis ingen medarbejder er valgt, åbnes vinduet ikke.
+        // Loads the selected employee's data before opening the dialog.
         if (!viewModel.LoadSelectedEmployeeFields())
         {
             return;
         }
 
-        // Genbruger vores eksisterende CreateEmployeeWindow.
+        // Reuses the employee administration window and existing ViewModel.
         var employeeWindow = new CreateEmployeeWindow
         {
             DataContext = viewModel
@@ -109,14 +98,13 @@ public partial class EmployeesView : UserControl
 
         try
         {
-            // Åbner vinduet som en dialog.
+            // Opens the window as a modal dialog.
             await employeeWindow.ShowDialog(parentWindow);
         }
         finally
         {
-            // Nulstiller oplysningerne, når vinduet lukkes.
+            // Clears employee fields when the dialog closes.
             viewModel.ClearEmployeeFields();
         }
     }
-    
 }

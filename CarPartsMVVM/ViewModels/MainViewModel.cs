@@ -16,10 +16,12 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace CarPartsMVVM.ViewModels;
 
+// Manages product data, employee administration and statistics.
 public partial class MainPageModel : ObservableObject
 {
     private readonly IApiClient _api;
 
+    // Receives the API client through dependency injection.
     public MainPageModel(IApiClient api)
     {
         _api = api;
@@ -28,18 +30,13 @@ public partial class MainPageModel : ObservableObject
 
     [ObservableProperty]
     private string _status = "";
+    
 
-    //------------------------------------------------------------------
-
-    // Liste over opslag, som vises i vores DataGrid.
-    // ObservableCollection giver automatisk besked til View,
-    // når elementer tilføjes eller fjernes.
+    // Observable collection that automatically notifies the View of collection changes.
     public ObservableCollection<PostDto> Posts { get; } = new();
 
 
-
-    // Henter alle opslag fra API'et.
-
+    // Retrieves product posts from the API and updates the DataGrid.
     [RelayCommand]
     public async Task LoadPostsAsync()
     {
@@ -47,66 +44,59 @@ public partial class MainPageModel : ObservableObject
         {
             Status = "Henter produkter...";
 
-            // Henter alle opslag gennem vores ApiClient.
             var posts = await _api.GetPostsAsync();
 
-            // Tømmer den eksisterende liste, så vi undgår
-            // dubletter, når produkterne indlæses igen.
+            // Clears existing data before loading the updated collection.
             Posts.Clear();
 
-            // Tilføjer hvert opslag til vores ObservableCollection.
             foreach (var post in posts)
             {
                 Posts.Add(post);
             }
 
-            // Viser antallet af hentede opslag.
             Status = $"{Posts.Count} produkter hentet.";
         }
         catch (Exception ex)
         {
-            // Viser en fejlbesked, hvis data ikke kunne hentes.
             Status = $"Fejl ved hentning af produkter: {ex.Message}";
         }
     }
 
-    //----------------------------------------------------------------------
 
+    // Sends a test post to the API.
     [RelayCommand]
     private async Task SendTestAsync()
     {
         try { Status = await _api.CreateTestPostAsync(); }
         catch (HttpRequestException ex) { Status = $"Fejl: {ex.Message}"; }
     }
+    
 
-    //-- til employee delen------
-    // Indeholder de medarbejdere, som vises i EmployeesView.
-    // ObservableCollection informerer automatisk View,
-    // når medarbejdere tilføjes eller fjernes fra listen.
+    // Observable collection containing the employees displayed in EmployeesView.
     public ObservableCollection<EmployeeReadDto> Employees { get; }
         = new();
 
-    // Statusbesked til EmployeesView.
     [ObservableProperty]
     private string _employeeStatus = "";
 
-    // Henter medarbejdere fra API'et og opdaterer vores collection.
+
+    // Retrieves employees from the API and updates the collection.
     [RelayCommand]
     public async Task LoadEmployeesAsync()
     {
         try
         {
             EmployeeStatus = "Henter medarbejdere...";
-            // Henter medarbejdere gennem ApiClient.
+
             var employees = await _api.GetEmployeesAsync();
-            // Fjerner tidligere data, så vi undgår dubletter.
+
             Employees.Clear();
-            // Tilføjer hver medarbejder til vores ObservableCollection.
+
             foreach (var employee in employees)
             {
                 Employees.Add(employee);
             }
-            // Viser antallet af hentede medarbejdere.
+
             EmployeeStatus = $"{Employees.Count} medarbejdere hentet.";
         }
         catch (Exception ex)
@@ -114,37 +104,26 @@ public partial class MainPageModel : ObservableObject
             EmployeeStatus = $"Fejl ved hentning af medarbejdere: {ex.Message}";
         }
     }
-    //-------------------------------------------------------
 
-    // Indeholder den medarbejder, som er valgt i DataGrid.
+
+    // Stores the selected employee from the DataGrid.
     [ObservableProperty]
     private EmployeeReadDto? _selectedEmployee;
+    
 
-    //---------------- Administration af medarbejdere ----------------
-
-    // Indeholder ID på den medarbejder, som administreres.
-    // ID'et bruges senere til opdatering og sletning.
+    // Stores the employee ID used for update and delete operations.
     [ObservableProperty]
     private string _employeeId = "";
 
-    // Bestemmer, om vinduet anvendes til oprettelse.
+    // Controls whether the administration window is in creation or editing mode.
     [ObservableProperty]
     private bool _isCreatingEmployee = true;
 
-    // Bestemmer, om vinduet anvendes til administration
-    // af en eksisterende medarbejder.
     [ObservableProperty]
     private bool _isEditingEmployee = false;
+    
 
-
-
-
-
-
-    //------------------------------------------------------------
-    // Properties til oprettelse af medarbejdere.
-    // ObservableProperty genererer automatisk public properties,
-    // som vi kan anvende til binding i vores axml.
+    // ObservableProperty generates public properties for data binding and change notifications.
 
     [ObservableProperty]
     private string _employeeName = "";
@@ -155,10 +134,10 @@ public partial class MainPageModel : ObservableObject
     [ObservableProperty]
     private string _employeePassword = "";
 
-
     [ObservableProperty]
     private EmployeeRoles _employeeRole = EmployeeRoles.standard;
 
+    // Provides available employee roles for the ComboBox.
     public EmployeeRoles[] EmployeeRoleOptions { get; }
         = Enum.GetValues<EmployeeRoles>();
 
@@ -170,25 +149,21 @@ public partial class MainPageModel : ObservableObject
 
     [ObservableProperty]
     private string _employeePostalCode = "";
+    
 
-
-    //------------------------------------------------------------
-    //---------------- Opret medarbejder ----------------
-
-    // Opretter en ny medarbejder gennem ApiClient.
+    // Creates a new employee through the API client.
     [RelayCommand]
     public async Task CreateEmployeeAsync()
     {
         try
         {
-            // Kontrollerer, at vinduet anvendes til oprettelse.
+            // Validates the administration mode and required fields.
             if (!IsCreatingEmployee)
             {
                 EmployeeStatus = "Vinduet anvendes ikke til oprettelse.";
                 return;
             }
 
-            // Kontrollerer, at de nødvendige felter er udfyldt.
             if (string.IsNullOrWhiteSpace(EmployeeName) ||
                 string.IsNullOrWhiteSpace(EmployeeUsername) ||
                 string.IsNullOrWhiteSpace(EmployeePassword))
@@ -199,7 +174,7 @@ public partial class MainPageModel : ObservableObject
 
             EmployeeStatus = "Opretter medarbejder...";
 
-            // Sender medarbejderens oplysninger til API'et.
+            // Sends the employee information to the API.
             await _api.CreateEmployeeAsync(
                 EmployeeName,
                 (int)EmployeeRole,
@@ -209,30 +184,27 @@ public partial class MainPageModel : ObservableObject
                 EmployeeCity,
                 EmployeePostalCode);
 
-            // Nulstiller indtastningsfelterne.
+            // Resets the form and refreshes the employee collection.
             ClearEmployeeFields();
 
-            // Henter medarbejderne igen, så DataGrid opdateres.
             await LoadEmployeesAsync();
 
-            // Viser en statusbesked til administratoren.
             EmployeeStatus = "Medarbejderen er blevet oprettet.";
         }
         catch (Exception ex)
         {
-            // Viser en fejlbesked, hvis oprettelsen mislykkes.
             EmployeeStatus = $"Fejl ved oprettelse: {ex.Message}";
         }
     }
-    //---------------- Opdater medarbejder ----------------
+    
 
-    // Opdaterer en eksisterende medarbejder gennem ApiClient.
+    // Updates an existing employee through the API client.
     [RelayCommand]
     public async Task UpdateEmployeeAsync()
     {
         try
         {
-            // Kontrollerer, at vi administrerer en eksisterende medarbejder.
+            // Validates the selected employee and required fields.
             if (!IsEditingEmployee ||
                 string.IsNullOrWhiteSpace(EmployeeId))
             {
@@ -240,7 +212,6 @@ public partial class MainPageModel : ObservableObject
                 return;
             }
 
-            // Kontrollerer, at de nødvendige felter er udfyldt.
             if (string.IsNullOrWhiteSpace(EmployeeName) ||
                 string.IsNullOrWhiteSpace(EmployeeUsername))
             {
@@ -250,7 +221,7 @@ public partial class MainPageModel : ObservableObject
 
             EmployeeStatus = "Opdaterer medarbejder...";
 
-            // Sender medarbejderens opdaterede oplysninger til API'et.
+            // Sends the updated employee information to the API.
             await _api.UpdateEmployeeAsync(
                 EmployeeId,
                 EmployeeName,
@@ -261,28 +232,25 @@ public partial class MainPageModel : ObservableObject
                 EmployeeCity,
                 EmployeePostalCode);
 
-            // Henter medarbejderne igen, så DataGrid opdateres.
+            // Refreshes the employee collection.
             await LoadEmployeesAsync();
 
-            // Viser en statusbesked til administratoren.
             EmployeeStatus = "Medarbejderen er blevet opdateret.";
         }
         catch (Exception ex)
         {
-            // Viser en fejlbesked, hvis opdateringen mislykkes.
             EmployeeStatus = $"Fejl ved opdatering: {ex.Message}";
         }
     }
+    
 
-    //---------------- Slet medarbejder ----------------
-
-    // Sletter en eksisterende medarbejder gennem ApiClient.
+    // Deletes an existing employee through the API client.
     [RelayCommand]
     public async Task DeleteEmployeeAsync()
     {
         try
         {
-            // Kontrollerer, at vi administrerer en eksisterende medarbejder.
+            // Validates that an existing employee is selected.
             if (!IsEditingEmployee ||
                 string.IsNullOrWhiteSpace(EmployeeId))
             {
@@ -292,33 +260,26 @@ public partial class MainPageModel : ObservableObject
 
             EmployeeStatus = "Sletter medarbejder...";
 
-            // Sender medarbejderens unikke ID til API'et.
+            // Sends the employee ID to the API.
             await _api.DeleteEmployeeAsync(EmployeeId);
 
-            // Nulstiller indtastningsfelterne.
+            // Resets the form, clears the selection and refreshes the collection.
             ClearEmployeeFields();
 
-            // Fjerner den valgte medarbejder.
             SelectedEmployee = null;
 
-            // Henter medarbejderne igen, så DataGrid opdateres.
             await LoadEmployeesAsync();
 
-            // Viser en statusbesked til administratoren.
             EmployeeStatus = "Medarbejderen er blevet slettet.";
         }
         catch (Exception ex)
         {
-            // Viser en fejlbesked, hvis sletningen mislykkes.
             EmployeeStatus = $"Fejl ved sletning: {ex.Message}";
         }
     }
+    
 
-
-    //------------------------------------------------------------
-
-
-    // Nulstiller vores indtastningsfelter.
+    // Clears employee input fields and resets the administration mode.
     public void ClearEmployeeFields()
     {
         EmployeeName = "";
@@ -328,83 +289,75 @@ public partial class MainPageModel : ObservableObject
         EmployeeCity = "";
         EmployeePostalCode = "";
 
-        // Nulstiller rollen til almindelig medarbejder.
         EmployeeRole = EmployeeRoles.standard;
 
-        //---------------- Ny kode ----------------
-
-        // Fjerner ID på den tidligere valgte medarbejder.
         EmployeeId = "";
 
-        // Nulstiller vinduet til oprettelse.
         IsCreatingEmployee = true;
         IsEditingEmployee = false;
     }
 
-    // Overfører oplysninger fra den valgte medarbejder
-    // i DataGrid til vores indtastningsfelter.
-    // Overfører oplysninger fra den valgte medarbejder
-    // i DataGrid til vores indtastningsfelter.
+
+    // Populates the form with data from the selected employee.
     public bool LoadSelectedEmployeeFields()
     {
-        // Kontrollerer, om en medarbejder er valgt.
+        // Ensures that an employee has been selected.
         if (SelectedEmployee == null)
         {
             EmployeeStatus = "Du skal først vælge en medarbejder.";
             return false;
         }
 
-        // Gemmer medarbejderens unikke ID.
+        // Transfers employee information to the form properties.
         EmployeeId = SelectedEmployee._Id ?? "";
 
-        // Overfører medarbejderens oplysninger.
         EmployeeName = SelectedEmployee._Name ?? "";
         EmployeeUsername = SelectedEmployee._Username ?? "";
 
-        // Overfører medarbejderens eksisterende adgangskode.
         EmployeePassword = SelectedEmployee._Password ?? "";
 
-        // Overfører medarbejderens adresseoplysninger.
         EmployeeStreet = SelectedEmployee._Address?._Street ?? "";
         EmployeeCity = SelectedEmployee._Address?._City ?? "";
         EmployeePostalCode = SelectedEmployee._Address?._PostalCode ?? "";
 
-        // Overfører medarbejderens rolle.
         EmployeeRole = SelectedEmployee._Role;
 
-        // Vinduet anvendes nu til en eksisterende medarbejder.
+        // Switches the administration window to editing mode.
         IsCreatingEmployee = false;
         IsEditingEmployee = true;
 
-        // Nulstiller statusbeskeden.
         EmployeeStatus = "";
 
         return true;
     }
 
-    //-----------------------------------------------
 
-    // Hent statistikker og vis
-
+    // ---------------- Statistics ----------------
+    // Observable collections containing yearly statistics and chart data.
     public ObservableCollection<YearlyStatisticsDto>
           StatisticsYears
     { get; } = new();
+
     public ObservableCollection<StatisticsPoint> StatisticsPoints { get; } = new();
 
     [ObservableProperty]
     private YearlyStatisticsDto? _selectedYear;
 
+
+    // Retrieves statistics from the API and selects the latest year by default.
     [RelayCommand]
     public async Task LoadStatisticsAsync()
     {
         try
         {
             var stats = await _api.GetStatisticsAsync();
+
             StatisticsYears.Clear();
+
             foreach (var s in stats.OrderBy(s => s.Year))
                 StatisticsYears.Add(s);
 
-            SelectedYear = StatisticsYears.LastOrDefault(); // newest as default
+            SelectedYear = StatisticsYears.LastOrDefault();
         }
         catch (Exception ex)
         {
@@ -412,20 +365,24 @@ public partial class MainPageModel : ObservableObject
         }
     }
 
-    // Kaldes, når man skifter år i combobox 
+
+    // Updates the chart when the selected year changes.
     partial void OnSelectedYearChanged(YearlyStatisticsDto? value)
     {
         StatisticsPoints.Clear();
+
         if (value is null) return;
 
-        var danish = CultureInfo.GetCultureInfo("da-DK"); // Gets the Danish calendar system, in this case the month names.
+        // Uses Danish month names and a fixed chart scale.
+        var danish = CultureInfo.GetCultureInfo("da-DK");
 
-        double max = 25; // Highest value for a single month is 25
+        double max = 25;
 
+        // Converts monthly post counts into chart data points.
         for (int i = 0; i < value.PostsPerMonth.Length; i++)
         {
-            string month = danish.DateTimeFormat.GetAbbreviatedMonthName(i + 1); // Gets the month names
-            double height = value.PostsPerMonth[i] / max * 100; // Calculates the bar height
+            string month = danish.DateTimeFormat.GetAbbreviatedMonthName(i + 1);
+            double height = value.PostsPerMonth[i] / max * 100;
 
             StatisticsPoints.Add(new StatisticsPoint(month, height));
         }

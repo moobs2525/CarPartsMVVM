@@ -8,9 +8,10 @@
         CanResize="False"
         WindowStartupLocation="CenterOwner">
 
+    <!-- Defines the layout with a header, employee form and administration buttons. -->
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- Overskrift -->
+        <!-- Employee administration window header. -->
         <Border Grid.Row="0"
                 Background="#1565C0"
                 Padding="20">
@@ -23,66 +24,59 @@
         </Border>
 
 
-        <!-- ScrollViewer sikrer, at alle felter kan tilgås. -->
+        <!-- Provides scrolling access to all employee input fields. -->
         <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto">
 
+            <!-- Employee input fields using two-way binding to the ViewModel. -->
             <StackPanel Margin="25"
                         Spacing="8">
 
-                <!-- Medarbejderens fulde navn -->
                 <TextBlock Text="Navn"/>
 
                 <TextBox Text="{Binding EmployeeName, Mode=TwoWay}"
                          Watermark="Indtast medarbejderens navn"/>
 
 
-                <!-- Medarbejderens brugernavn -->
                 <TextBlock Text="Brugernavn"/>
 
                 <TextBox Text="{Binding EmployeeUsername, Mode=TwoWay}"
                          Watermark="Indtast brugernavn"/>
 
 
-                <!-- Medarbejderens adgangskode -->
                 <TextBlock Text="Adgangskode"/>
 
                 <TextBox Text="{Binding EmployeePassword, Mode=TwoWay}"
-                        Watermark="Indtast adgangskode"/>
+                         Watermark="Indtast adgangskode"/>
 
 
-                <!-- Medarbejderens adresse -->
                 <TextBlock Text="Adresse"/>
 
                 <TextBox Text="{Binding EmployeeStreet, Mode=TwoWay}"
                          Watermark="Indtast adresse"/>
 
 
-                <!-- Medarbejderens by -->
                 <TextBlock Text="By"/>
 
                 <TextBox Text="{Binding EmployeeCity, Mode=TwoWay}"
                          Watermark="Indtast by"/>
 
 
-                <!-- Medarbejderens postnummer -->
                 <TextBlock Text="Postnummer"/>
 
                 <TextBox Text="{Binding EmployeePostalCode, Mode=TwoWay}"
                          Watermark="Indtast postnummer"/>
 
 
-                <!-- Medarbejderens rolle -->
+                <!-- Employee role selection using enum values from the ViewModel. -->
                 <TextBlock Text="Rolle"/>
 
-                <!-- Henter rollerne fra vores EmployeeRoles enum
-                     gennem ViewModel. -->
                 <ComboBox ItemsSource="{Binding EmployeeRoleOptions}"
                           SelectedItem="{Binding EmployeeRole, Mode=TwoWay}"
                           HorizontalAlignment="Stretch"/>
 
 
-                <!-- Viser status og eventuelle fejl fra ViewModel. -->
+                <!-- Displays status and error messages from the ViewModel. -->
                 <TextBlock Text="{Binding EmployeeStatus}"
                            TextWrapping="Wrap"
                            Margin="0,10,0,0"/>
@@ -92,37 +86,34 @@
         </ScrollViewer>
 
 
-        <!-- Knapper nederst i vinduet -->
+        <!-- Administration buttons controlled by the current employee management mode. -->
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Margin="15"
                     Spacing="10">
 
-            <!-- Lukker vinduet uden ændringer. -->
+            <!-- Closes the administration window. -->
             <Button Content="Annuller"
                     Width="90"
                     Click="Cancel_Click"
                     HorizontalContentAlignment="Center"/>
 
-            <!-- Opretter en ny medarbejder. -->
-            <!-- Er kun aktiv ved oprettelse. -->
+            <!-- Creates an employee and is only enabled in creation mode. -->
             <Button Content="Opret"
                     Width="90"
                     Command="{Binding CreateEmployeeCommand}"
                     IsEnabled="{Binding IsCreatingEmployee}"
                     HorizontalContentAlignment="Center"/>
 
-            <!-- Opdaterer en eksisterende medarbejder. -->
-            <!-- Er kun aktiv, når en medarbejder administreres. -->
+            <!-- Updates an employee and is only enabled in editing mode. -->
             <Button Content="Opdater"
                     Width="90"
                     Command="{Binding UpdateEmployeeCommand}"
                     IsEnabled="{Binding IsEditingEmployee}"
                     HorizontalContentAlignment="Center"/>
 
-            <!-- Sletter en eksisterende medarbejder. -->
-            <!-- Er kun aktiv, når en medarbejder administreres. -->
+            <!-- Deletes an employee and is only enabled in editing mode. -->
             <Button Content="Slet"
                     Width="90"
                     Command="{Binding DeleteEmployeeCommand}"

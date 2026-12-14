@@ -3,14 +3,12 @@
              x:Class="CarPartsMVVM.Views.EmployeesView"
              x:CompileBindings="False">
 
-    <!--
-       
-    -->
+    <!-- Defines the main layout of the employee administration view. -->
     <Grid Margin="25"
           RowDefinitions="Auto,*,Auto"
           RowSpacing="15">
 
-        <!-- Overskrift og statusbesked -->
+        <!-- Displays the heading and employee status from the ViewModel. -->
         <StackPanel Grid.Row="0"
                     Spacing="5">
 
@@ -18,17 +16,13 @@
                        FontSize="24"
                        FontWeight="Bold"/>
 
-            <!-- Viser status fra vores ViewModel -->
             <TextBlock Text="{Binding EmployeeStatus}"/>
 
         </StackPanel>
 
 
-        <!-- NY KODE:
-             SelectedItem forbinder den valgte medarbejder
-             med SelectedEmployee i vores ViewModel. -->
-
-        <!-- Tabel til visning af medarbejdere fra MongoDB -->
+        <!-- Displays employee data retrieved through the API. -->
+        <!-- Two-way binding connects the selected employee to the ViewModel. -->
         <DataGrid Grid.Row="1"
                   ItemsSource="{Binding Employees}"
                   SelectedItem="{Binding SelectedEmployee, Mode=TwoWay}"
@@ -42,40 +36,33 @@
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
 
-            <!-- Definition af tabellens kolonner -->
+            <!-- Defines the DataGrid columns and their data bindings. -->
             <DataGrid.Columns>
 
-                <!-- Medarbejderens fulde navn -->
                 <DataGridTextColumn Header="Navn"
                                     Binding="{Binding _Name}"
                                     Width="160"/>
 
-                <!-- Medarbejderens brugernavn -->
                 <DataGridTextColumn Header="Username"
                                     Binding="{Binding _Username}"
                                     Width="110"/>
 
-                <!-- Medarbejderens unikke ID -->
                 <DataGridTextColumn Header="ID"
                                     Binding="{Binding _Id}"
                                     Width="280"/>
 
-                <!-- Medarbejderens adresse -->
                 <DataGridTextColumn Header="Adresse"
                                     Binding="{Binding _Address._Street}"
                                     Width="150"/>
 
-                <!-- Medarbejderens by -->
                 <DataGridTextColumn Header="By"
                                     Binding="{Binding _Address._City}"
                                     Width="100"/>
 
-                <!-- Medarbejderens postnummer -->
                 <DataGridTextColumn Header="Postnummer"
                                     Binding="{Binding _Address._PostalCode}"
                                     Width="100"/>
 
-                <!-- Medarbejderens rolle i virksomheden -->
                 <DataGridTextColumn Header="Rolle"
                                     Binding="{Binding _Role}"
                                     Width="90"/>
@@ -85,27 +72,21 @@
         </DataGrid>
 
 
-        <!-- Knapper til administration af medarbejdere -->
+        <!-- Buttons for creating and editing employees. -->
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="10">
 
-            <!-- NY KODE START -->
-
-            <!-- Tilføj en ny medarbejder -->
             <Button Content="Opret"
                     Width="100"
                     Click="CreateEmployee_Click"
                     HorizontalContentAlignment="Center"/>
 
-            <!-- Opdater en eksisterende medarbejder -->
             <Button Content="Rediger"
                     Width="100"
                     Click="UpdateEmployee_Click"
                     HorizontalContentAlignment="Center"/>
-
-         
 
         </StackPanel>
 

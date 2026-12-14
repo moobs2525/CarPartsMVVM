@@ -4,6 +4,7 @@ using System.Text;
 
 namespace CarPartsMVVM.Contracts.Employess
 {
+    // Defines the available employee roles.
     public enum EmployeeRoles
     {
         admin = 0,
